@@ -1,0 +1,17 @@
+{
+  "datasetName": "Support tickets",
+  "locale": "en",
+  "rowCount": 2480,
+  "columns": [
+    { "name": "ticket_id", "type": "text", "nullCount": 0, "distinctCount": 2480 },
+    { "name": "opened_at", "type": "datetime", "sourceFormat": "MM/DD/YYYY hh:mm", "nullCount": 0, "distinctCount": 2471, "min": "2025-01-02T08:14:00", "max": "2026-10-31T19:52:00" },
+    { "name": "closed_at", "type": "datetime", "sourceFormat": "MM/DD/YYYY hh:mm", "nullCount": 96, "distinctCount": 2380, "min": "2025-01-02T10:01:00", "max": "2026-11-06T17:30:00" },
+    { "name": "category", "type": "text", "nullCount": 0, "distinctCount": 5, "topValues": [ { "value": "Shipping", "count": 742 }, { "value": "Billing", "count": 611 }, { "value": "Product", "count": 520 }, { "value": "Account", "count": 377 }, { "value": "Other", "count": 230 } ] },
+    { "name": "priority", "type": "text", "nullCount": 0, "distinctCount": 3, "topValues": [ { "value": "medium", "count": 1210 }, { "value": "low", "count": 801 }, { "value": "high", "count": 469 } ] },
+    { "name": "agent", "type": "text", "nullCount": 0, "distinctCount": 4, "topValues": [ { "value": "Maya", "count": 690 }, { "value": "Liam", "count": 655 }, { "value": "Rachel", "count": 600 }, { "value": "Paul", "count": 535 } ] },
+    { "name": "channel", "type": "text", "nullCount": 0, "distinctCount": 3, "topValues": [ { "value": "Chat", "count": 1104 }, { "value": "Email", "count": 899 }, { "value": "Phone", "count": 477 } ] },
+    { "name": "satisfaction_score", "type": "integer", "nullCount": 610, "distinctCount": 5, "min": "1", "max": "5" },
+    { "name": "first_response_minutes", "type": "integer", "nullCount": 0, "distinctCount": 388, "min": "1", "max": "1440" },
+    { "name": "resolved_first_contact", "type": "boolean", "sourceFormat": "yes/no", "nullCount": 0, "distinctCount": 2, "topValues": [ { "value": true, "count": 1489 }, { "value": false, "count": 991 } ] }
+  ]
+}

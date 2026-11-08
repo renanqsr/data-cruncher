@@ -76,6 +76,22 @@ Como repetir: `node scripts/spikes/ingest-br.mjs 500000` e
 - **Alternativa se o Parquet falhar num navegador:** Arrow IPC comprimido com
   `CompressionStream` (sem extensão).
 
+## Provas complementares
+
+- **S3 — .xlsx (SheetJS CE 0.20.3 do tarball oficial; a versão do npm tem falhas conhecidas):**
+  o que funcionou:
+  - lê várias abas;
+  - datas viram `Date`;
+  - números chegam nativos;
+  - fórmula sem valor em cache vira vazio (vai gerar aviso na revisão).
+
+  Uma planilha de 14,6 MB com 150 mil linhas levou 9,7 s e ~600 MB de memória no Node.
+  **Decisão: limite de 10 MB para .xlsx** (CSV continua com 25 MB), com leitura sempre no
+  worker. Integridade do pacote no `package-lock.json`.
+- **S4 — PDF (@react-pdf/renderer 4.9.0 + Noto Sans embutida):** página com texto acentuado,
+  símbolos (Δ, ≥, R$) e gráfico SVG gerada em 417 ms (15 KB). A Noto Sans não tem "✓": não
+  usar esse símbolo em PDFs. A conferência do texto do PDF fica no E2E da fase 6.
+
 ## Pendente
 
 - Confirmar na Vercel que `.wasm` é servido com brotli/gzip (depende da autorização do conector

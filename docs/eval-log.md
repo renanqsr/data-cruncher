@@ -1,0 +1,31 @@
+# Registro de avaliação do interpretador
+
+Regras em `tests/interpreter/FORMAT.md`. O H1 pode ser medido no máximo 3 vezes. O H2 roda
+uma única vez, na fase 8. Quem escreve as regras não lê `h1.json` nem `h2.json`.
+
+## Conjuntos cegos (criados em 08/11/2026 por um agente independente)
+
+Escritos só a partir dos esquemas (`tests/fixtures/schemas/`) e do `AnalysisSpec` v1, antes de
+existir qualquer regra. O script que gerou as perguntas foi apagado sem ser lido.
+
+| Conjunto | Casos | Idiomas | Resultados esperados | sha256 (lacre) |
+|---|---|---|---|---|
+| H1 | 80 | pt 45 · en 35 | answer 71 · clarify 4 · refuse 5 | `b81f57c39615b0f27a09044668ee4a114d107c1a5b0da3026190a6fed0547eba` |
+| H2 | 60 | pt 34 · en 26 | answer 53 · clarify 3 · refuse 4 | `4387e2ad42263cf2d6a22134c16a8cb36c939d2988b75ec887336723f15441d3` |
+
+Escolhas de interpretação declaradas pelo autor (sem revelar perguntas):
+- "Últimos N meses" espera meses completos; janela móvel é aceita como alternativa.
+- "Este ano" espera o ano inteiro; acumulado até hoje é aceito.
+- Desconto é guardado como fração (0,05–0,25): "acima de 10%" espera `gt 0.1`.
+- Taxa dentro de um recorte espera o filtro no topo; filtro repetido no numerador e no
+  denominador é aceito.
+- Participação de um grupo espera proporção da soma; `groupBy` + `shareOfTotal` é aceito.
+- "Qual X é o maior" espera top 1; ranking completo é aceito.
+- Lacunas que o motor precisa cobrir: média de dias entre datas com hora (dias fracionários) e
+  ausência de dados no mês corrente (os dados terminam em 31/10/2026).
+
+## Medições
+
+| # | Data | Conjunto | Acerto pt | Acerto en | Errado com confiança | Observação |
+|---|---|---|---|---|---|---|
+| | | | | | | (nenhuma ainda) |

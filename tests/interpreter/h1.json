@@ -1,0 +1,2188 @@
+[
+  {
+    "id": "h1-pt-001",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "quanto a gnt faturou no total?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "h1-pt-002",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "ticket medio dos pedidos",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "h1-pt-003",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "quantos pedidos tem na planilha",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "h1-pt-004",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "qual foi a maior venda?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "max",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "aggregate",
+    "notes": "maior venda = maior valor de pedido"
+  },
+  {
+    "id": "h1-pt-005",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "vendas acima de 1000 reais, quantas foram?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "valor",
+            "op": "gt",
+            "value": 1000
+          }
+        ]
+      }
+    },
+    "category": "filter",
+    "notes": "'quantas' pede contagem; 'acima de' = gt"
+  },
+  {
+    "id": "h1-pt-006",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "faturamento so do canal online",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "filters": [
+          {
+            "col": "canal",
+            "op": "eq",
+            "value": "Online"
+          }
+        ]
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "h1-pt-007",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "quantos pedidos nao foram entregues",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "status",
+            "op": "neq",
+            "value": "entregue"
+          }
+        ]
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "count"
+          },
+          "filters": [
+            {
+              "col": "status",
+              "op": "not_in",
+              "values": [
+                "entregue"
+              ]
+            }
+          ]
+        },
+        {
+          "v": 1,
+          "metric": {
+            "kind": "count"
+          },
+          "filters": [
+            {
+              "col": "status",
+              "op": "in",
+              "values": [
+                "cancelado",
+                "devolvido"
+              ]
+            }
+          ]
+        },
+        {
+          "v": 1,
+          "metric": {
+            "kind": "count"
+          },
+          "filters": [
+            {
+              "col": "data_entrega",
+              "op": "is_null"
+            }
+          ]
+        }
+      ]
+    },
+    "category": "filter",
+    "notes": "negação de status; data_entrega nula (412) = cancelado+devolvido (287+125), por isso is_null também é aceito"
+  },
+  {
+    "id": "h1-pt-008",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "receita de clientes novos em SP",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "filters": [
+          {
+            "col": "cliente_novo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "col": "estado",
+            "op": "eq",
+            "value": "SP"
+          }
+        ]
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "h1-pt-009",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "qual regiao vendeu mais?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "regiao"
+        },
+        "sort": {
+          "by": "value",
+          "dir": "desc"
+        },
+        "limit": 1
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "sum",
+            "col": "valor"
+          },
+          "groupBy": {
+            "col": "regiao"
+          },
+          "sort": {
+            "by": "value",
+            "dir": "desc"
+          }
+        }
+      ]
+    },
+    "category": "group-top",
+    "notes": "vendeu = faturamento; ranking completo ordenado também responde"
+  },
+  {
+    "id": "h1-pt-010",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "top 3 produtos em faturamento",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "produto"
+        },
+        "sort": {
+          "by": "value",
+          "dir": "desc"
+        },
+        "limit": 3
+      }
+    },
+    "category": "group-top"
+  },
+  {
+    "id": "h1-pt-011",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "ranking dos vendedores por qtd de pedidos",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "vendedor"
+        },
+        "sort": {
+          "by": "value",
+          "dir": "desc"
+        }
+      }
+    },
+    "category": "group-top"
+  },
+  {
+    "id": "h1-pt-012",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "qual a taxa de cancelamento?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "status",
+              "op": "eq",
+              "value": "cancelado"
+            }
+          ]
+        }
+      }
+    },
+    "category": "rate-share"
+  },
+  {
+    "id": "h1-pt-013",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "participação do Sudeste no faturamento",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "ratio",
+          "of": {
+            "sum": "valor"
+          },
+          "numerator": [
+            {
+              "col": "regiao",
+              "op": "eq",
+              "value": "Sudeste"
+            }
+          ]
+        }
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "sum",
+            "col": "valor"
+          },
+          "groupBy": {
+            "col": "regiao"
+          },
+          "shareOfTotal": true
+        }
+      ]
+    },
+    "category": "rate-share",
+    "notes": "participação de um grupo: ratio da soma ou participação por região"
+  },
+  {
+    "id": "h1-pt-014",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "quais vendedores venderam mais de 50 mil?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "vendedor"
+        },
+        "having": {
+          "op": "gt",
+          "value": 50000
+        }
+      }
+    },
+    "category": "having"
+  },
+  {
+    "id": "h1-pt-015",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "quantos dias em media leva a entrega no nordeste",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg_days_between",
+          "start": "data_pedido",
+          "end": "data_entrega"
+        },
+        "filters": [
+          {
+            "col": "regiao",
+            "op": "eq",
+            "value": "Nordeste"
+          }
+        ]
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "avg_days_between",
+            "start": "data_pedido",
+            "end": "data_entrega"
+          },
+          "filters": [
+            {
+              "col": "regiao",
+              "op": "eq",
+              "value": "Nordeste"
+            },
+            {
+              "col": "status",
+              "op": "eq",
+              "value": "entregue"
+            }
+          ]
+        }
+      ]
+    },
+    "category": "avg-days"
+  },
+  {
+    "id": "h1-pt-016",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "evolução mensal do faturamento em 2026",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "filters": [
+          {
+            "col": "data_pedido",
+            "op": "date_range",
+            "range": {
+              "from": "2026-01-01",
+              "to": "2027-01-01"
+            }
+          }
+        ],
+        "groupBy": {
+          "col": "data_pedido",
+          "bucket": "month"
+        }
+      }
+    },
+    "category": "trend"
+  },
+  {
+    "id": "h1-pt-017",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "pedidos por trimestre",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "data_pedido",
+          "bucket": "quarter"
+        }
+      }
+    },
+    "category": "trend"
+  },
+  {
+    "id": "h1-pt-018",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "quanto vendemos em julho?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "filters": [
+          {
+            "col": "data_pedido",
+            "op": "date_range",
+            "range": {
+              "from": "2026-07-01",
+              "to": "2026-08-01"
+            }
+          }
+        ]
+      }
+    },
+    "category": "period",
+    "notes": "julho sem ano = julho mais recente nos dados (2026)"
+  },
+  {
+    "id": "h1-pt-019",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "faturamento do mes passado por categoria",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "filters": [
+          {
+            "col": "data_pedido",
+            "op": "date_range",
+            "range": {
+              "from": "2026-10-01",
+              "to": "2026-11-01"
+            }
+          }
+        ],
+        "groupBy": {
+          "col": "categoria"
+        }
+      }
+    },
+    "category": "period"
+  },
+  {
+    "id": "h1-pt-020",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "ticket médio no primeiro semestre de 2025",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg",
+          "col": "valor"
+        },
+        "filters": [
+          {
+            "col": "data_pedido",
+            "op": "date_range",
+            "range": {
+              "from": "2025-01-01",
+              "to": "2025-07-01"
+            }
+          }
+        ]
+      }
+    },
+    "category": "period"
+  },
+  {
+    "id": "h1-pt-021",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "vendas de setembro vs outubro",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "data_pedido",
+          "base": {
+            "from": "2026-09-01",
+            "to": "2026-10-01"
+          },
+          "current": {
+            "from": "2026-10-01",
+            "to": "2026-11-01"
+          }
+        }
+      }
+    },
+    "category": "period-compare",
+    "notes": "meses sem ano = 2026; vendas = faturamento"
+  },
+  {
+    "id": "h1-pt-022",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "faturamento 2025 x 2026 por regiao",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "regiao"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "data_pedido",
+          "base": {
+            "from": "2025-01-01",
+            "to": "2026-01-01"
+          },
+          "current": {
+            "from": "2026-01-01",
+            "to": "2027-01-01"
+          }
+        }
+      }
+    },
+    "category": "period-compare"
+  },
+  {
+    "id": "h1-pt-023",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "o faturamento mudou em relação a versão anterior do arquivo?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "compare": {
+          "kind": "versions",
+          "base": "previous"
+        }
+      }
+    },
+    "category": "version-compare"
+  },
+  {
+    "id": "h1-pt-024",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "por que o faturamento caiu de agosto pra setembro?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "data_pedido",
+          "base": {
+            "from": "2026-08-01",
+            "to": "2026-09-01"
+          },
+          "current": {
+            "from": "2026-09-01",
+            "to": "2026-10-01"
+          }
+        },
+        "explain": {
+          "dimensions": []
+        }
+      }
+    },
+    "category": "explain"
+  },
+  {
+    "id": "h1-pt-025",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "por que as vendas cairam?",
+    "expect": {
+      "outcome": "clarify",
+      "missing": "periods",
+      "partial": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "clarify",
+    "notes": "pede explicação sem dizer quais períodos"
+  },
+  {
+    "id": "h1-pt-026",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "quanto vamos vender em dezembro?",
+    "expect": {
+      "outcome": "refuse",
+      "reason": "forecast"
+    },
+    "category": "refuse"
+  },
+  {
+    "id": "h1-pt-027",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "qual o lucro por produto?",
+    "expect": {
+      "outcome": "refuse",
+      "reason": "no_such_data"
+    },
+    "category": "refuse",
+    "notes": "não há coluna de custo/lucro"
+  },
+  {
+    "id": "h1-pt-028",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "nota media de satisfação",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg",
+          "col": "nota_satisfacao"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "h1-pt-029",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "quantos chamados ainda estão abertos?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "fechado_em",
+            "op": "is_null"
+          }
+        ]
+      }
+    },
+    "category": "filter",
+    "notes": "em aberto = sem data de fechamento"
+  },
+  {
+    "id": "h1-pt-030",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "quantos chamados de prioridade alta sobre cobranca",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "prioridade",
+            "op": "eq",
+            "value": "alta"
+          },
+          {
+            "col": "categoria",
+            "op": "eq",
+            "value": "Cobrança"
+          }
+        ]
+      }
+    },
+    "category": "filter",
+    "notes": "valor escrito sem acento: Cobrança"
+  },
+  {
+    "id": "h1-pt-031",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "chamados com primeira resposta acima de 60 minutos",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "tempo_primeira_resposta_min",
+            "op": "gt",
+            "value": 60
+          }
+        ]
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "h1-pt-032",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "qual agente atendeu mais chamados",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "agente"
+        },
+        "sort": {
+          "by": "value",
+          "dir": "desc"
+        },
+        "limit": 1
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "count"
+          },
+          "groupBy": {
+            "col": "agente"
+          },
+          "sort": {
+            "by": "value",
+            "dir": "desc"
+          }
+        }
+      ]
+    },
+    "category": "group-top"
+  },
+  {
+    "id": "h1-pt-033",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "chamados por canal",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "canal"
+        }
+      }
+    },
+    "category": "group-top"
+  },
+  {
+    "id": "h1-pt-034",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "% resolvidos no primeiro contato",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "resolvido_primeiro_contato",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      }
+    },
+    "category": "rate-share"
+  },
+  {
+    "id": "h1-pt-035",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "taxa de resolução no 1o contato por agente",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "resolvido_primeiro_contato",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        "groupBy": {
+          "col": "agente"
+        }
+      }
+    },
+    "category": "rate-share"
+  },
+  {
+    "id": "h1-pt-036",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "quais categorias tem mais de 500 chamados",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "categoria"
+        },
+        "having": {
+          "op": "gt",
+          "value": 500
+        }
+      }
+    },
+    "category": "having"
+  },
+  {
+    "id": "h1-pt-037",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "tempo medio pra fechar um chamado",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg_days_between",
+          "start": "aberto_em",
+          "end": "fechado_em"
+        }
+      }
+    },
+    "category": "avg-days",
+    "notes": "tempo de fechamento = dias entre abertura e fechamento"
+  },
+  {
+    "id": "h1-pt-038",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "quanto tempo em média leva pra fechar chamado de prioridade alta",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg_days_between",
+          "start": "aberto_em",
+          "end": "fechado_em"
+        },
+        "filters": [
+          {
+            "col": "prioridade",
+            "op": "eq",
+            "value": "alta"
+          }
+        ]
+      }
+    },
+    "category": "avg-days"
+  },
+  {
+    "id": "h1-pt-039",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "volume de chamdos por mês",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "aberto_em",
+          "bucket": "month"
+        }
+      }
+    },
+    "category": "trend"
+  },
+  {
+    "id": "h1-pt-040",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "quantos chamados abertos semana passada",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "aberto_em",
+            "op": "date_range",
+            "range": {
+              "from": "2026-10-26",
+              "to": "2026-11-02"
+            }
+          }
+        ]
+      }
+    },
+    "category": "period",
+    "notes": "semana começa segunda: 2026-10-26 a 2026-11-01 inclusive"
+  },
+  {
+    "id": "h1-pt-041",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "nota média nos ultimos 3 meses",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg",
+          "col": "nota_satisfacao"
+        },
+        "filters": [
+          {
+            "col": "aberto_em",
+            "op": "date_range",
+            "range": {
+              "from": "2026-08-01",
+              "to": "2026-11-01"
+            }
+          }
+        ]
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "avg",
+            "col": "nota_satisfacao"
+          },
+          "filters": [
+            {
+              "col": "aberto_em",
+              "op": "date_range",
+              "range": {
+                "from": "2026-08-08",
+                "to": "2026-11-09"
+              }
+            }
+          ]
+        },
+        {
+          "v": 1,
+          "metric": {
+            "kind": "avg",
+            "col": "nota_satisfacao"
+          },
+          "filters": [
+            {
+              "col": "aberto_em",
+              "op": "date_range",
+              "range": {
+                "from": "2026-08-08",
+                "to": "2026-11-08"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "category": "period",
+    "notes": "últimos 3 meses completos (ago-out); janela móvel de 3 meses também aceita"
+  },
+  {
+    "id": "h1-pt-042",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "chamados Q2 vs Q3 de 2026",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "aberto_em",
+          "base": {
+            "from": "2026-04-01",
+            "to": "2026-07-01"
+          },
+          "current": {
+            "from": "2026-07-01",
+            "to": "2026-10-01"
+          }
+        }
+      }
+    },
+    "category": "period-compare"
+  },
+  {
+    "id": "h1-pt-043",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "pq aumentaram os chamados de setembro pra outubro? quebra por categoria",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "aberto_em",
+          "base": {
+            "from": "2026-09-01",
+            "to": "2026-10-01"
+          },
+          "current": {
+            "from": "2026-10-01",
+            "to": "2026-11-01"
+          }
+        },
+        "explain": {
+          "dimensions": [
+            "categoria"
+          ]
+        }
+      }
+    },
+    "category": "explain"
+  },
+  {
+    "id": "h1-pt-044",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "qual o melhor agente?",
+    "expect": {
+      "outcome": "clarify",
+      "missing": "metric"
+    },
+    "category": "clarify",
+    "notes": "melhor em quê: volume, nota, tempo de resposta, resolução no 1º contato?"
+  },
+  {
+    "id": "h1-pt-045",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "os clientes ficaram insatisfeitos por causa da demora na resposta?",
+    "expect": {
+      "outcome": "refuse",
+      "reason": "causal"
+    },
+    "category": "refuse"
+  },
+  {
+    "id": "h1-en-001",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "how much did we sell in total",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "h1-en-002",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "whats our AOV",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg",
+          "col": "amount"
+        }
+      }
+    },
+    "category": "aggregate",
+    "notes": "AOV = average order value"
+  },
+  {
+    "id": "h1-en-003",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "who's our best sales rep?",
+    "expect": {
+      "outcome": "clarify",
+      "missing": "metric"
+    },
+    "category": "clarify",
+    "notes": "best by revenue, number of orders, AOV...?"
+  },
+  {
+    "id": "h1-en-004",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "orders between 100 and 500 dollars",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "amount",
+            "op": "between",
+            "min": 100,
+            "max": 500
+          }
+        ]
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "h1-en-005",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "revenue excluding canceled orders",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "filters": [
+          {
+            "col": "status",
+            "op": "neq",
+            "value": "canceled"
+          }
+        ]
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "sum",
+            "col": "amount"
+          },
+          "filters": [
+            {
+              "col": "status",
+              "op": "not_in",
+              "values": [
+                "canceled"
+              ]
+            }
+          ]
+        },
+        {
+          "v": 1,
+          "metric": {
+            "kind": "sum",
+            "col": "amount"
+          },
+          "filters": [
+            {
+              "col": "status",
+              "op": "in",
+              "values": [
+                "delivered",
+                "returned"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "category": "filter"
+  },
+  {
+    "id": "h1-en-006",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "laptop revenue in the west",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "filters": [
+          {
+            "col": "product",
+            "op": "eq",
+            "value": "Laptop"
+          },
+          {
+            "col": "region",
+            "op": "eq",
+            "value": "West"
+          }
+        ]
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "h1-en-007",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "top 5 states by revenue",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "groupBy": {
+          "col": "state"
+        },
+        "sort": {
+          "by": "value",
+          "dir": "desc"
+        },
+        "limit": 5
+      }
+    },
+    "category": "group-top"
+  },
+  {
+    "id": "h1-en-008",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "which sales rep sold the least?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "groupBy": {
+          "col": "sales_rep"
+        },
+        "sort": {
+          "by": "value",
+          "dir": "asc"
+        },
+        "limit": 1
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "sum",
+            "col": "amount"
+          },
+          "groupBy": {
+            "col": "sales_rep"
+          },
+          "sort": {
+            "by": "value",
+            "dir": "asc"
+          }
+        }
+      ]
+    },
+    "category": "group-top",
+    "notes": "sold = revenue"
+  },
+  {
+    "id": "h1-en-009",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "return rate by product",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "status",
+              "op": "eq",
+              "value": "returned"
+            }
+          ]
+        },
+        "groupBy": {
+          "col": "product"
+        }
+      }
+    },
+    "category": "rate-share"
+  },
+  {
+    "id": "h1-en-010",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "what % of revenue comes from online?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "ratio",
+          "of": {
+            "sum": "amount"
+          },
+          "numerator": [
+            {
+              "col": "channel",
+              "op": "eq",
+              "value": "Online"
+            }
+          ]
+        }
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "sum",
+            "col": "amount"
+          },
+          "groupBy": {
+            "col": "channel"
+          },
+          "shareOfTotal": true
+        }
+      ]
+    },
+    "category": "rate-share"
+  },
+  {
+    "id": "h1-en-011",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "reps with more than $200k in sales",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "groupBy": {
+          "col": "sales_rep"
+        },
+        "having": {
+          "op": "gt",
+          "value": 200000
+        }
+      }
+    },
+    "category": "having"
+  },
+  {
+    "id": "h1-en-012",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "avg delivery time in days for the south",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg_days_between",
+          "start": "order_date",
+          "end": "delivery_date"
+        },
+        "filters": [
+          {
+            "col": "region",
+            "op": "eq",
+            "value": "South"
+          }
+        ]
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "avg_days_between",
+            "start": "order_date",
+            "end": "delivery_date"
+          },
+          "filters": [
+            {
+              "col": "region",
+              "op": "eq",
+              "value": "South"
+            },
+            {
+              "col": "status",
+              "op": "eq",
+              "value": "delivered"
+            }
+          ]
+        }
+      ]
+    },
+    "category": "avg-days"
+  },
+  {
+    "id": "h1-en-013",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "monthly revenue trend",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "groupBy": {
+          "col": "order_date",
+          "bucket": "month"
+        }
+      }
+    },
+    "category": "trend"
+  },
+  {
+    "id": "h1-en-014",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "yearly order count",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "order_date",
+          "bucket": "year"
+        }
+      }
+    },
+    "category": "trend"
+  },
+  {
+    "id": "h1-en-015",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "revnue for Q3 2025",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "filters": [
+          {
+            "col": "order_date",
+            "op": "date_range",
+            "range": {
+              "from": "2025-07-01",
+              "to": "2025-10-01"
+            }
+          }
+        ]
+      }
+    },
+    "category": "period"
+  },
+  {
+    "id": "h1-en-016",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "how many orders last month",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "order_date",
+            "op": "date_range",
+            "range": {
+              "from": "2026-10-01",
+              "to": "2026-11-01"
+            }
+          }
+        ]
+      }
+    },
+    "category": "period"
+  },
+  {
+    "id": "h1-en-017",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "this year vs last year revenue",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "order_date",
+          "base": {
+            "from": "2025-01-01",
+            "to": "2026-01-01"
+          },
+          "current": {
+            "from": "2026-01-01",
+            "to": "2027-01-01"
+          }
+        }
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "sum",
+            "col": "amount"
+          },
+          "compare": {
+            "kind": "periods",
+            "col": "order_date",
+            "base": {
+              "from": "2025-01-01",
+              "to": "2025-11-09"
+            },
+            "current": {
+              "from": "2026-01-01",
+              "to": "2026-11-09"
+            }
+          }
+        }
+      ]
+    },
+    "category": "period-compare",
+    "notes": "full calendar years; same-period YTD comparison also accepted"
+  },
+  {
+    "id": "h1-en-018",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "did total revenue change vs the previous upload?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "compare": {
+          "kind": "versions",
+          "base": "previous"
+        }
+      }
+    },
+    "category": "version-compare"
+  },
+  {
+    "id": "h1-en-019",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "what will revenue be next quarter",
+    "expect": {
+      "outcome": "refuse",
+      "reason": "forecast"
+    },
+    "category": "refuse"
+  },
+  {
+    "id": "h1-en-020",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "avg first response time",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg",
+          "col": "first_response_minutes"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "h1-en-021",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "when was the most recent ticket opened?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "date_max",
+          "col": "opened_at"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "h1-en-022",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "how many tickets not from chat",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "channel",
+            "op": "neq",
+            "value": "Chat"
+          }
+        ]
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "count"
+          },
+          "filters": [
+            {
+              "col": "channel",
+              "op": "not_in",
+              "values": [
+                "Chat"
+              ]
+            }
+          ]
+        },
+        {
+          "v": 1,
+          "metric": {
+            "kind": "count"
+          },
+          "filters": [
+            {
+              "col": "channel",
+              "op": "in",
+              "values": [
+                "Email",
+                "Phone"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "category": "filter"
+  },
+  {
+    "id": "h1-en-023",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "billing tickets with satisfaction 2 or lower",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "category",
+            "op": "eq",
+            "value": "Billing"
+          },
+          {
+            "col": "satisfaction_score",
+            "op": "lte",
+            "value": 2
+          }
+        ]
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "count"
+          },
+          "filters": [
+            {
+              "col": "category",
+              "op": "eq",
+              "value": "Billing"
+            },
+            {
+              "col": "satisfaction_score",
+              "op": "lt",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "category": "filter"
+  },
+  {
+    "id": "h1-en-024",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "tickets per category, highest first",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "category"
+        },
+        "sort": {
+          "by": "value",
+          "dir": "desc"
+        }
+      }
+    },
+    "category": "group-top"
+  },
+  {
+    "id": "h1-en-025",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "bottom 2 agents by avg csat",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg",
+          "col": "satisfaction_score"
+        },
+        "groupBy": {
+          "col": "agent"
+        },
+        "sort": {
+          "by": "value",
+          "dir": "asc"
+        },
+        "limit": 2
+      }
+    },
+    "category": "group-top",
+    "notes": "csat = satisfaction_score"
+  },
+  {
+    "id": "h1-en-026",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "first contact resolution rate",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "resolved_first_contact",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      }
+    },
+    "category": "rate-share"
+  },
+  {
+    "id": "h1-en-027",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "share of tickets by channel",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "channel"
+        },
+        "shareOfTotal": true
+      }
+    },
+    "category": "rate-share"
+  },
+  {
+    "id": "h1-en-028",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "average days to close billing tickets",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg_days_between",
+          "start": "opened_at",
+          "end": "closed_at"
+        },
+        "filters": [
+          {
+            "col": "category",
+            "op": "eq",
+            "value": "Billing"
+          }
+        ]
+      }
+    },
+    "category": "avg-days"
+  },
+  {
+    "id": "h1-en-029",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "csat by quarter",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg",
+          "col": "satisfaction_score"
+        },
+        "groupBy": {
+          "col": "opened_at",
+          "bucket": "quarter"
+        }
+      }
+    },
+    "category": "trend"
+  },
+  {
+    "id": "h1-en-030",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "tickets opened this year",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "opened_at",
+            "op": "date_range",
+            "range": {
+              "from": "2026-01-01",
+              "to": "2027-01-01"
+            }
+          }
+        ]
+      },
+      "accept": [
+        {
+          "v": 1,
+          "metric": {
+            "kind": "count"
+          },
+          "filters": [
+            {
+              "col": "opened_at",
+              "op": "date_range",
+              "range": {
+                "from": "2026-01-01",
+                "to": "2026-11-09"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "category": "period"
+  },
+  {
+    "id": "h1-en-031",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "high priority tickets: last month vs the month before",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "filters": [
+          {
+            "col": "priority",
+            "op": "eq",
+            "value": "high"
+          }
+        ],
+        "compare": {
+          "kind": "periods",
+          "col": "opened_at",
+          "base": {
+            "from": "2026-09-01",
+            "to": "2026-10-01"
+          },
+          "current": {
+            "from": "2026-10-01",
+            "to": "2026-11-01"
+          }
+        }
+      }
+    },
+    "category": "period-compare"
+  },
+  {
+    "id": "h1-en-032",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "why did avg satisfaction drop from Q2 to Q3 2026?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "avg",
+          "col": "satisfaction_score"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "opened_at",
+          "base": {
+            "from": "2026-04-01",
+            "to": "2026-07-01"
+          },
+          "current": {
+            "from": "2026-07-01",
+            "to": "2026-10-01"
+          }
+        },
+        "explain": {
+          "dimensions": []
+        }
+      }
+    },
+    "category": "explain"
+  },
+  {
+    "id": "h1-en-033",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "what drove the increase in tickets between 2025 and 2026, by channel and category",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "opened_at",
+          "base": {
+            "from": "2025-01-01",
+            "to": "2026-01-01"
+          },
+          "current": {
+            "from": "2026-01-01",
+            "to": "2027-01-01"
+          }
+        },
+        "explain": {
+          "dimensions": [
+            "channel",
+            "category"
+          ]
+        }
+      }
+    },
+    "category": "explain"
+  },
+  {
+    "id": "h1-en-034",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "break down tickets by type",
+    "expect": {
+      "outcome": "clarify",
+      "missing": "column",
+      "partial": {
+        "v": 1,
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "clarify",
+    "notes": "'type' could be category, priority or channel"
+  },
+  {
+    "id": "h1-en-035",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "join this with the sales file and show revenue per ticket",
+    "expect": {
+      "outcome": "refuse",
+      "reason": "out_of_scope"
+    },
+    "category": "refuse"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "datasetName": "Vendas",
+  "locale": "pt-BR",
+  "rowCount": 3120,
+  "columns": [
+    { "name": "pedido", "type": "text", "nullCount": 0, "distinctCount": 3120 },
+    { "name": "data_pedido", "type": "date", "sourceFormat": "dd/mm/aaaa", "nullCount": 0, "distinctCount": 668, "min": "2025-01-02", "max": "2026-10-31" },
+    { "name": "data_entrega", "type": "date", "sourceFormat": "dd/mm/aaaa", "nullCount": 412, "distinctCount": 655, "min": "2025-01-06", "max": "2026-11-07" },
+    { "name": "regiao", "type": "text", "nullCount": 0, "distinctCount": 5, "topValues": [ { "value": "Sudeste", "count": 1184 }, { "value": "Sul", "count": 652 }, { "value": "Nordeste", "count": 611 }, { "value": "Centro-Oeste", "count": 389 }, { "value": "Norte", "count": 284 } ] },
+    { "name": "estado", "type": "text", "nullCount": 0, "distinctCount": 12, "topValues": [ { "value": "SP", "count": 702 }, { "value": "RJ", "count": 301 }, { "value": "MG", "count": 181 }, { "value": "RS", "count": 270 }, { "value": "PR", "count": 222 }, { "value": "SC", "count": 160 }, { "value": "BA", "count": 248 }, { "value": "PE", "count": 199 }, { "value": "CE", "count": 164 }, { "value": "GO", "count": 214 }, { "value": "DF", "count": 175 }, { "value": "PA", "count": 284 } ] },
+    { "name": "produto", "type": "text", "nullCount": 0, "distinctCount": 6, "topValues": [ { "value": "Mouse", "count": 701 }, { "value": "Teclado", "count": 622 }, { "value": "Headset", "count": 540 }, { "value": "Monitor", "count": 498 }, { "value": "Notebook", "count": 431 }, { "value": "Cadeira", "count": 328 } ] },
+    { "name": "categoria", "type": "text", "nullCount": 0, "distinctCount": 3, "topValues": [ { "value": "Periféricos", "count": 1863 }, { "value": "Informática", "count": 929 }, { "value": "Móveis", "count": 328 } ] },
+    { "name": "vendedor", "type": "text", "nullCount": 0, "distinctCount": 6, "topValues": [ { "value": "Ana", "count": 566 }, { "value": "Bruno", "count": 541 }, { "value": "Carla", "count": 530 }, { "value": "Diego", "count": 511 }, { "value": "Elisa", "count": 497 }, { "value": "Fábio", "count": 475 } ] },
+    { "name": "canal", "type": "text", "nullCount": 0, "distinctCount": 2, "topValues": [ { "value": "Online", "count": 1810 }, { "value": "Loja", "count": 1310 } ] },
+    { "name": "quantidade", "type": "integer", "nullCount": 0, "distinctCount": 5, "min": "1", "max": "5" },
+    { "name": "valor", "type": "decimal", "sourceFormat": "R$ 1.234,56", "unit": "BRL", "nullCount": 0, "distinctCount": 3087, "min": "39.90", "max": "18450.00" },
+    { "name": "desconto", "type": "decimal", "sourceFormat": "12,5%", "unit": "percent", "nullCount": 1980, "distinctCount": 9, "min": "0.05", "max": "0.25" },
+    { "name": "status", "type": "text", "nullCount": 0, "distinctCount": 3, "topValues": [ { "value": "entregue", "count": 2708 }, { "value": "cancelado", "count": 287 }, { "value": "devolvido", "count": 125 } ] },
+    { "name": "cliente_novo", "type": "boolean", "sourceFormat": "sim/não", "nullCount": 0, "distinctCount": 2, "topValues": [ { "value": false, "count": 2012 }, { "value": true, "count": 1108 } ] }
+  ]
+}

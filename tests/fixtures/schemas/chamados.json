@@ -1,0 +1,17 @@
+{
+  "datasetName": "Chamados de suporte",
+  "locale": "pt-BR",
+  "rowCount": 2480,
+  "columns": [
+    { "name": "ticket", "type": "text", "nullCount": 0, "distinctCount": 2480 },
+    { "name": "aberto_em", "type": "datetime", "sourceFormat": "dd/mm/aaaa hh:mm", "nullCount": 0, "distinctCount": 2471, "min": "2025-01-02T08:14:00", "max": "2026-10-31T19:52:00" },
+    { "name": "fechado_em", "type": "datetime", "sourceFormat": "dd/mm/aaaa hh:mm", "nullCount": 96, "distinctCount": 2380, "min": "2025-01-02T10:01:00", "max": "2026-11-06T17:30:00" },
+    { "name": "categoria", "type": "text", "nullCount": 0, "distinctCount": 5, "topValues": [ { "value": "Entrega", "count": 742 }, { "value": "Cobrança", "count": 611 }, { "value": "Produto", "count": 520 }, { "value": "Acesso", "count": 377 }, { "value": "Outro", "count": 230 } ] },
+    { "name": "prioridade", "type": "text", "nullCount": 0, "distinctCount": 3, "topValues": [ { "value": "média", "count": 1210 }, { "value": "baixa", "count": 801 }, { "value": "alta", "count": 469 } ] },
+    { "name": "agente", "type": "text", "nullCount": 0, "distinctCount": 4, "topValues": [ { "value": "Marina", "count": 690 }, { "value": "Lucas", "count": 655 }, { "value": "Rafaela", "count": 600 }, { "value": "Pedro", "count": 535 } ] },
+    { "name": "canal", "type": "text", "nullCount": 0, "distinctCount": 3, "topValues": [ { "value": "Chat", "count": 1104 }, { "value": "E-mail", "count": 899 }, { "value": "Telefone", "count": 477 } ] },
+    { "name": "nota_satisfacao", "type": "integer", "nullCount": 610, "distinctCount": 5, "min": "1", "max": "5" },
+    { "name": "tempo_primeira_resposta_min", "type": "integer", "nullCount": 0, "distinctCount": 388, "min": "1", "max": "1440" },
+    { "name": "resolvido_primeiro_contato", "type": "boolean", "sourceFormat": "sim/não", "nullCount": 0, "distinctCount": 2, "topValues": [ { "value": true, "count": 1489 }, { "value": false, "count": 991 } ] }
+  ]
+}

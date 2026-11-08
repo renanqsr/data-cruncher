@@ -1,0 +1,21 @@
+{
+  "datasetName": "Sales",
+  "locale": "en",
+  "rowCount": 3120,
+  "columns": [
+    { "name": "order_id", "type": "text", "nullCount": 0, "distinctCount": 3120 },
+    { "name": "order_date", "type": "date", "sourceFormat": "MM/DD/YYYY", "nullCount": 0, "distinctCount": 668, "min": "2025-01-02", "max": "2026-10-31" },
+    { "name": "delivery_date", "type": "date", "sourceFormat": "MM/DD/YYYY", "nullCount": 412, "distinctCount": 655, "min": "2025-01-06", "max": "2026-11-07" },
+    { "name": "region", "type": "text", "nullCount": 0, "distinctCount": 4, "topValues": [ { "value": "West", "count": 1001 }, { "value": "South", "count": 902 }, { "value": "Northeast", "count": 708 }, { "value": "Midwest", "count": 509 } ] },
+    { "name": "state", "type": "text", "nullCount": 0, "distinctCount": 10, "topValues": [ { "value": "CA", "count": 610 }, { "value": "TX", "count": 488 }, { "value": "NY", "count": 402 }, { "value": "FL", "count": 414 }, { "value": "WA", "count": 391 }, { "value": "MA", "count": 306 }, { "value": "IL", "count": 285 }, { "value": "OH", "count": 224 } ] },
+    { "name": "product", "type": "text", "nullCount": 0, "distinctCount": 6, "topValues": [ { "value": "Mouse", "count": 701 }, { "value": "Keyboard", "count": 622 }, { "value": "Headset", "count": 540 }, { "value": "Monitor", "count": 498 }, { "value": "Laptop", "count": 431 }, { "value": "Chair", "count": 328 } ] },
+    { "name": "category", "type": "text", "nullCount": 0, "distinctCount": 3, "topValues": [ { "value": "Accessories", "count": 1863 }, { "value": "Computers", "count": 929 }, { "value": "Furniture", "count": 328 } ] },
+    { "name": "sales_rep", "type": "text", "nullCount": 0, "distinctCount": 6, "topValues": [ { "value": "Alice", "count": 566 }, { "value": "Ben", "count": 541 }, { "value": "Chloe", "count": 530 }, { "value": "David", "count": 511 }, { "value": "Emma", "count": 497 }, { "value": "Frank", "count": 475 } ] },
+    { "name": "channel", "type": "text", "nullCount": 0, "distinctCount": 2, "topValues": [ { "value": "Online", "count": 1810 }, { "value": "Store", "count": 1310 } ] },
+    { "name": "quantity", "type": "integer", "nullCount": 0, "distinctCount": 5, "min": "1", "max": "5" },
+    { "name": "amount", "type": "decimal", "sourceFormat": "$1,234.56", "unit": "USD", "nullCount": 0, "distinctCount": 3087, "min": "7.99", "max": "3690.00" },
+    { "name": "discount", "type": "decimal", "sourceFormat": "12.5%", "unit": "percent", "nullCount": 1980, "distinctCount": 9, "min": "0.05", "max": "0.25" },
+    { "name": "status", "type": "text", "nullCount": 0, "distinctCount": 3, "topValues": [ { "value": "delivered", "count": 2708 }, { "value": "canceled", "count": 287 }, { "value": "returned", "count": 125 } ] },
+    { "name": "new_customer", "type": "boolean", "sourceFormat": "yes/no", "nullCount": 0, "distinctCount": 2, "topValues": [ { "value": false, "count": 2012 }, { "value": true, "count": 1108 } ] }
+  ]
+}
