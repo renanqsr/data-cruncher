@@ -1,7 +1,7 @@
 # ADR 0001 — Cálculo no navegador com DuckDB-WASM
 
 - **Data:** 08/11/2026
-- **Status:** aceito (prova técnica da fase 0 aprovada; falta só confirmar a compressão do `.wasm` na Vercel)
+- **Status:** aceito (prova técnica da fase 0 aprovada, inclusive a compressão na Vercel)
 
 ## Contexto
 
@@ -92,7 +92,9 @@ Como repetir: `node scripts/spikes/ingest-br.mjs 500000` e
   símbolos (Δ, ≥, R$) e gráfico SVG gerada em 417 ms (15 KB). A Noto Sans não tem "✓": não
   usar esse símbolo em PDFs. A conferência do texto do PDF fica no E2E da fase 6.
 
-## Pendente
+## Compressão na Vercel (confirmada)
 
-- Confirmar na Vercel que `.wasm` é servido com brotli/gzip (depende da autorização do conector
-  da Vercel no escopo da conta).
+Deploy de teste no projeto novo `data-cruncher` (08/11/2026):
+- `duckdb-eh.wasm` servido como `application/wasm` com **brotli: 6,8 MB** (gzip: 7,5 MB), contra
+  32,7 MB sem compressão.
+- O cache imutável vem do `next.config.ts` (`/duckdb/*`).
