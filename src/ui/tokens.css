@@ -1,0 +1,41 @@
+/* Tokens da direção C · Editorial (docs/DESIGN.md). Claro por padrão; escuro com a classe .dark
+   (next-themes) — "Sistema" segue a preferência do aparelho. */
+:root {
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --muted: #5e564e;
+  --rule: #ddd4c7;
+  --accent: #9a3412;
+  --accent-strong: #7c2d12;
+  --on-accent: #ffffff;
+  --evidence: #1e4e79;
+  --mark: #fbe3c8;
+  --warn: #8a4b00;
+  --warn-soft: #fdf1dc;
+  --danger: #9f1d1d;
+  --danger-soft: #fdecec;
+  --ok: #2f6b3a;
+  --focus: #1e4e79;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #15120f;
+  --surface: #1e1a16;
+  --ink: #f1ece4;
+  --muted: #b3a99c;
+  --rule: #3a322a;
+  --accent: #f0905f;
+  --accent-strong: #f5a87f;
+  --on-accent: #1a0f08;
+  --evidence: #8dbbe6;
+  --mark: #4a3520;
+  --warn: #f2b866;
+  --warn-soft: #2e2414;
+  --danger: #f28b82;
+  --danger-soft: #3a1c1a;
+  --ok: #8fd19e;
+  --focus: #8dbbe6;
+  color-scheme: dark;
+}

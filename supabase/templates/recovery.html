@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<body style="margin:0;padding:0;background:#FBF8F3;font-family:Georgia,'Times New Roman',serif;color:#1C1917">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F3">
+    <tr><td align="center" style="padding:32px 16px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #DDD4C7">
+        <tr><td style="padding:28px 32px 8px;font-size:22px;font-weight:bold">Data Cruncher</td></tr>
+        {{ if eq .Data.locale "en" }}
+        <tr><td style="padding:8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6">
+          <p style="margin:0 0 16px">Someone asked to reset the password of this account. If it was you, choose a new password:</p>
+          <p style="margin:0 0 24px"><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=recovery" style="display:inline-block;background:#9A3412;color:#FFFFFF;padding:12px 20px;text-decoration:none;font-weight:bold">Choose a new password</a></p>
+          <p style="margin:0 0 8px;color:#5E564E">Or type this code on the reset screen:</p>
+          <p style="margin:0 0 24px;font-family:'Courier New',monospace;font-size:24px;letter-spacing:4px">{{ .Token }}</p>
+          <p style="margin:0;color:#5E564E;font-size:14px">If it wasn't you, ignore this email: your password stays the same.</p>
+        </td></tr>
+        {{ else }}
+        <tr><td style="padding:8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6">
+          <p style="margin:0 0 16px">Alguém pediu para redefinir a senha desta conta. Se foi você, escolha uma nova senha:</p>
+          <p style="margin:0 0 24px"><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=recovery" style="display:inline-block;background:#9A3412;color:#FFFFFF;padding:12px 20px;text-decoration:none;font-weight:bold">Escolher nova senha</a></p>
+          <p style="margin:0 0 8px;color:#5E564E">Ou digite este código na tela de redefinição:</p>
+          <p style="margin:0 0 24px;font-family:'Courier New',monospace;font-size:24px;letter-spacing:4px">{{ .Token }}</p>
+          <p style="margin:0;color:#5E564E;font-size:14px">Se não foi você, ignore este e-mail: sua senha continua a mesma.</p>
+        </td></tr>
+        {{ end }}
+        <tr><td style="padding:16px 32px 28px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#5E564E;border-top:1px solid #DDD4C7">Data Cruncher</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

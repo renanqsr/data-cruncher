@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<body style="margin:0;padding:0;background:#FBF8F3;font-family:Georgia,'Times New Roman',serif;color:#1C1917">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F3">
+    <tr><td align="center" style="padding:32px 16px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #DDD4C7">
+        <tr><td style="padding:28px 32px 8px;font-size:22px;font-weight:bold">Data Cruncher</td></tr>
+        {{ if eq .Data.locale "en" }}
+        <tr><td style="padding:8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6">
+          <p style="margin:0 0 16px">Confirm the change of your account email from {{ .Email }} to {{ .NewEmail }}.</p>
+          <p style="margin:0 0 24px"><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email_change" style="display:inline-block;background:#9A3412;color:#FFFFFF;padding:12px 20px;text-decoration:none;font-weight:bold">Confirm the change</a></p>
+          <p style="margin:0;color:#5E564E;font-size:14px">If you didn't ask for this, ignore this email and nothing changes.</p>
+        </td></tr>
+        {{ else }}
+        <tr><td style="padding:8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6">
+          <p style="margin:0 0 16px">Confirme a troca do e-mail da sua conta de {{ .Email }} para {{ .NewEmail }}.</p>
+          <p style="margin:0 0 24px"><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email_change" style="display:inline-block;background:#9A3412;color:#FFFFFF;padding:12px 20px;text-decoration:none;font-weight:bold">Confirmar a troca</a></p>
+          <p style="margin:0;color:#5E564E;font-size:14px">Se você não pediu isso, ignore este e-mail e nada muda.</p>
+        </td></tr>
+        {{ end }}
+        <tr><td style="padding:16px 32px 28px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#5E564E;border-top:1px solid #DDD4C7">Data Cruncher</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

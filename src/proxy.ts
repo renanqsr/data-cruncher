@@ -44,7 +44,15 @@ export async function proxy(request: NextRequest) {
       },
     });
     // Valida o token e, se expirou, renova (grava os cookies novos via setAll).
-    await supabase.auth.getClaims();
+    const { data } = await supabase.auth.getClaims();
+    const path = request.nextUrl.pathname;
+    if (!data?.claims && (path === "/app" || path.startsWith("/app/") || path === "/admin")) {
+      const login = new URL("/login", request.url);
+      login.searchParams.set("next", path + request.nextUrl.search);
+      const redirect = NextResponse.redirect(login);
+      redirect.headers.set("Content-Security-Policy", csp);
+      return redirect;
+    }
   }
 
   response.headers.set("Content-Security-Policy", csp);
