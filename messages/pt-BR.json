@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "title": "Data Cruncher",
+    "description": "Pergunte aos seus dados e receba respostas verificáveis: cada número mostra de onde veio."
+  },
+  "common": {
+    "appName": "Data Cruncher",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema"
+  },
+  "home": {
+    "comingSoon": "Em construção. A nova versão está sendo preparada com calma."
+  }
+}

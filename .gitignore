@@ -1,0 +1,39 @@
+# dependências
+/node_modules
+
+# testes
+/coverage
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# DuckDB-WASM copiado no build (scripts/prepare-duckdb.mjs)
+/public/duckdb/
+
+# fixtures grandes geradas localmente (scripts/gen-fixtures.ts)
+/tests/fixtures/generated/
+
+# supabase
+/supabase/.temp
+/supabase/.branches
+
+# variáveis de ambiente: nunca versionar segredos
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# sistema
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*
