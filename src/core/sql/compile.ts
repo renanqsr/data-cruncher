@@ -254,7 +254,7 @@ export function compile(spec: AnalysisSpec, schema: DatasetSchema, target: Compi
       SELECT key, ${out("base")} AS base, ${out("current")} AS current, ${out("coalesce(current, 0) - coalesce(base, 0)")} AS abs,
              ${out(`round(CAST(current - base AS DECIMAL(38, 10)) / nullif(abs(CAST(base AS DECIMAL(38, 10))), 0), ${SCALE})`)} AS pct,
              presence, count(*) OVER () AS total_groups
-      FROM j ${orderAndLimit(spec, "coalesce(current, base)")} ${limit}`;
+      FROM j ${orderAndLimit(spec, "coalesce(j.current, j.base)", "j.key")} ${limit}`;
     return { sql, params: ctx.params, shape: "compare" };
   }
 
@@ -270,7 +270,7 @@ export function compile(spec: AnalysisSpec, schema: DatasetSchema, target: Compi
   const sql = `WITH g AS (${basic.sql}), h AS (SELECT *, ${share} AS share_raw FROM g), f AS (SELECT * FROM h ${having})
     SELECT key, ${out("value")} AS value, ${out("share_raw")} AS share, rows, used, count(*) OVER () AS total_groups,
            ${out("(SELECT sum(value) FROM f)")} AS total
-    FROM f ${orderAndLimit(spec)} ${limit}`;
+    FROM f ${orderAndLimit(spec, "f.value", "f.key")} ${limit}`;
   return { sql, params: ctx.params, shape: "table" };
 }
 
