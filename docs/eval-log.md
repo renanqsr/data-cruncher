@@ -28,4 +28,4 @@ Escolhas de interpretação declaradas pelo autor (sem revelar perguntas):
 
 | # | Data | Conjunto | Acerto pt | Acerto en | Errado com confiança | Observação |
 |---|---|---|---|---|---|---|
-| | | | | | | (nenhuma ainda) |
+| 1 | 09/11/2026 | H1 | 80,0% (36/45) | 54,3% (19/35) | 21,3% (17/80) | Primeira versão das regras; dev em 100% (62). Fraco em inglês, filtros, tendência, "por que mudou?" e esclarecimentos. Próximo passo: ampliar o dev (sem olhar o H1) e abster-se quando métrica/coluna forem adivinhadas. |

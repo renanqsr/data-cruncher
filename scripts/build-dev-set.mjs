@@ -1,0 +1,88 @@
+// Gera tests/interpreter/dev.json (conjunto de DESENVOLVIMENTO: pode ganhar casos à vontade).
+// Base: perguntas do projeto antigo, as 16 do BUG-05 e equivalentes em inglês.
+import { writeFileSync } from "node:fs";
+
+const S = (o) => ({ v: 1, filters: [], ...o });
+const dr = (col, from, to) => ({ col, op: "date_range", range: { from, to } });
+const eq = (col, value) => ({ col, op: "eq", value });
+const A = (spec, accept = []) => ({ outcome: "answer", spec: S(spec), ...(accept.length ? { accept: accept.map(S) } : {}) });
+const sumV = { kind: "sum", col: "valor" };
+const sumA = { kind: "sum", col: "amount" };
+const AUG = ["2026-08-01", "2026-09-01"];
+const SEP = ["2026-09-01", "2026-10-01"];
+const Y25 = ["2025-01-01", "2026-01-01"];
+const Y26 = ["2026-01-01", "2027-01-01"];
+const cmp = (col, b, c) => ({ kind: "periods", col, base: { from: b[0], to: b[1] }, current: { from: c[0], to: c[1] } });
+const rate = (filter) => ({ kind: "ratio", of: "rows", numerator: [filter] });
+
+const cases = [];
+let n = 0;
+const add = (lang, dataset, question, expect, category) =>
+  cases.push({ id: `dev-${lang}-${String(++n).padStart(3, "0")}`, lang, dataset, question, expect, category });
+
+const v = "vendas", ch = "chamados", s = "sales", st = "support-tickets";
+add("pt", v, "Qual o total de vendas por região?", A({ metric: sumV, groupBy: { col: "regiao" } }), "group");
+add("pt", v, "Quais os 5 produtos que mais faturaram?", A({ metric: sumV, groupBy: { col: "produto" }, limit: 5 }), "top");
+add("pt", v, "Quantos pedidos foram cancelados?", A({ metric: { kind: "count" }, filters: [eq("status", "cancelado")] }), "filter");
+add("pt", v, "Qual a taxa de cancelamento?", A({ metric: rate(eq("status", "cancelado")) }), "rate");
+add("pt", v, "Qual o ticket médio?", A({ metric: { kind: "avg", col: "valor" } }), "aggregate");
+add("pt", v, "Qual o tempo médio de entrega?", A({ metric: { kind: "avg_days_between", start: "data_pedido", end: "data_entrega" } }), "duration");
+add("pt", v, "Quantos pedidos tivemos por mês?", A({ metric: { kind: "count" }, groupBy: { col: "data_pedido", bucket: "month" } }), "trend");
+add("pt", v, "Como evoluiu o faturamento mês a mês?", A({ metric: sumV, groupBy: { col: "data_pedido", bucket: "month" } }), "trend");
+add("pt", v, "Quantos produtos diferentes vendemos?", A({ metric: { kind: "distinct", col: "produto" } }), "distinct");
+add("pt", v, "Qual o percentual de devoluções por região?", A({ metric: rate(eq("status", "devolvido")), groupBy: { col: "regiao" } }), "rate");
+add("pt", v, "Qual foi a data do primeiro pedido?", A({ metric: { kind: "date_min", col: "data_pedido" } }), "date");
+add("pt", v, "Qual região teve mais pedidos entregues?", A({ metric: { kind: "count" }, filters: [eq("status", "entregue")], groupBy: { col: "regiao" }, limit: 1 }), "top");
+add("pt", v, "Qual região vendeu mais?", A({ metric: sumV, groupBy: { col: "regiao" }, limit: 1 }, [{ metric: { kind: "count" }, groupBy: { col: "regiao" }, limit: 1 }]), "top");
+add("pt", v, "Quanto faturamos em julho?", A({ metric: sumV, filters: [dr("data_pedido", "2026-07-01", "2026-08-01")] }), "period");
+add("pt", v, "Qual o ticket médio por vendedor?", A({ metric: { kind: "avg", col: "valor" }, groupBy: { col: "vendedor" } }), "group");
+add("pt", v, "Quantos pedidos foram cancelados por região?", A({ metric: { kind: "count" }, filters: [eq("status", "cancelado")], groupBy: { col: "regiao" } }), "group");
+add("pt", v, "Qual vendedor tem a maior taxa de cancelamento?", A({ metric: rate(eq("status", "cancelado")), groupBy: { col: "vendedor" }, limit: 1 }), "rate");
+add("pt", v, "Qual o produto mais vendido em quantidade?", A({ metric: { kind: "sum", col: "quantidade" }, groupBy: { col: "produto" }, limit: 1 }), "top");
+add("pt", v, "Qual a participação do Sudeste no faturamento?", A({ metric: { kind: "ratio", of: { sum: "valor" }, numerator: [eq("regiao", "Sudeste")] } }, [{ metric: sumV, groupBy: { col: "regiao" }, shareOfTotal: true }]), "share");
+add("pt", v, "Qual o maior pedido?", A({ metric: { kind: "max", col: "valor" } }), "aggregate");
+add("pt", v, "Quantos dias em média leva a entrega no Nordeste?", A({ metric: { kind: "avg_days_between", start: "data_pedido", end: "data_entrega" }, filters: [eq("regiao", "Nordeste")] }), "duration");
+add("pt", v, "Quais vendedores venderam acima de 5000?", A({ metric: sumV, groupBy: { col: "vendedor" }, having: { op: "gt", value: 5000 } }), "having");
+add("pt", v, "Me mostra o faturamento", A({ metric: sumV }), "aggregate");
+add("pt", v, "vendas do Bruno", A({ metric: sumV, filters: [eq("vendedor", "Bruno")] }), "filter");
+add("pt", v, "Qual foi a receita total de notebooks?", A({ metric: sumV, filters: [eq("produto", "Notebook")] }), "filter");
+add("pt", v, "Quantos pedidos não foram entregues?", A({ metric: { kind: "count" }, filters: [{ col: "status", op: "neq", value: "entregue" }] }), "filter");
+add("pt", v, "Quantos clientes novos tivemos em 2025?", A({ metric: { kind: "count" }, filters: [eq("cliente_novo", true), dr("data_pedido", ...Y25)] }), "filter");
+add("pt", v, "Qual será o faturamento do próximo trimestre?", { outcome: "refuse", reason: "forecast" }, "refuse");
+add("pt", v, "Por que os clientes estão insatisfeitos?", { outcome: "refuse", reason: "causal" }, "refuse");
+add("pt", v, "Por que o faturamento caiu em setembro?", A({ metric: sumV, compare: cmp("data_pedido", AUG, SEP), explain: { dimensions: [] } }), "explain");
+add("pt", v, "Faturamento de agosto vs setembro", A({ metric: sumV, compare: cmp("data_pedido", AUG, SEP) }), "compare");
+add("pt", v, "Compare o faturamento de 2025 com 2026", A({ metric: sumV, compare: cmp("data_pedido", Y25, Y26) }), "compare");
+add("pt", v, "Por que as vendas caíram?", { outcome: "clarify", missing: "periods" }, "clarify");
+add("pt", v, "Faturamento por região no último trimestre", A({ metric: sumV, groupBy: { col: "regiao" }, filters: [dr("data_pedido", "2026-07-01", "2026-10-01")] }), "period");
+add("pt", v, "Faturamento do mês passado", A({ metric: sumV, filters: [dr("data_pedido", "2026-10-01", "2026-11-01")] }), "period");
+add("pt", v, "Qual o lucro por região?", { outcome: "refuse", reason: "no_such_data" }, "refuse");
+add("pt", v, "Quantos pedidos acima de R$ 1.000?", A({ metric: { kind: "count" }, filters: [{ col: "valor", op: "gt", value: 1000 }] }), "filter");
+add("pt", v, "Quantos pedidos com desconto acima de 10%?", A({ metric: { kind: "count" }, filters: [{ col: "desconto", op: "gt", value: 0.1 }] }), "filter");
+add("pt", v, "Faturamento comparado com a versão anterior do arquivo", A({ metric: sumV, compare: { kind: "versions", base: "previous" } }), "compare");
+add("pt", v, "Taxa de cancelamento no Sul", A({ metric: rate(eq("status", "cancelado")), filters: [eq("regiao", "Sul")] }), "rate");
+add("pt", ch, "Qual o tempo médio de resolução dos chamados?", A({ metric: { kind: "avg_days_between", start: "aberto_em", end: "fechado_em" } }), "duration");
+add("pt", ch, "Quantos chamados por categoria?", A({ metric: { kind: "count" }, groupBy: { col: "categoria" } }), "group");
+add("pt", ch, "Qual a nota média de satisfação por agente?", A({ metric: { kind: "avg", col: "nota_satisfacao" }, groupBy: { col: "agente" } }), "group");
+add("pt", ch, "Qual o percentual de chamados resolvidos no primeiro contato?", A({ metric: rate(eq("resolvido_primeiro_contato", true)) }), "rate");
+add("pt", ch, "Quantos chamados não foram resolvidos no primeiro contato?", A({ metric: { kind: "count" }, filters: [eq("resolvido_primeiro_contato", false)] }), "filter");
+add("pt", ch, "Quais os 3 agentes com mais chamados?", A({ metric: { kind: "count" }, groupBy: { col: "agente" }, limit: 3 }), "top");
+add("pt", ch, "Tempo médio de primeira resposta por canal", A({ metric: { kind: "avg", col: "tempo_primeira_resposta_min" }, groupBy: { col: "canal" } }), "group");
+add("en", s, "What is the total revenue by region?", A({ metric: sumA, groupBy: { col: "region" } }), "group");
+add("en", s, "How many orders were canceled?", A({ metric: { kind: "count" }, filters: [eq("status", "canceled")] }), "filter");
+add("en", s, "What is the cancellation rate?", A({ metric: rate(eq("status", "canceled")) }), "rate");
+add("en", s, "Average order value by sales rep", A({ metric: { kind: "avg", col: "amount" }, groupBy: { col: "sales_rep" } }), "group");
+add("en", s, "Top 3 products by revenue", A({ metric: sumA, groupBy: { col: "product" }, limit: 3 }), "top");
+add("en", s, "Revenue in July", A({ metric: sumA, filters: [dr("order_date", "2026-07-01", "2026-08-01")] }), "period");
+add("en", s, "Why did revenue drop in September?", A({ metric: sumA, compare: cmp("order_date", AUG, SEP), explain: { dimensions: [] } }), "explain");
+add("en", s, "Revenue this year vs last year", A({ metric: sumA, compare: cmp("order_date", Y25, Y26) }), "compare");
+add("en", s, "How many new customers in 2025?", A({ metric: { kind: "count" }, filters: [eq("new_customer", true), dr("order_date", ...Y25)] }), "filter");
+add("en", s, "Average delivery time", A({ metric: { kind: "avg_days_between", start: "order_date", end: "delivery_date" } }), "duration");
+add("en", s, "Monthly revenue", A({ metric: sumA, groupBy: { col: "order_date", bucket: "month" } }), "trend");
+add("en", s, "What will sales be next month?", { outcome: "refuse", reason: "forecast" }, "refuse");
+add("en", st, "Average satisfaction score by agent", A({ metric: { kind: "avg", col: "satisfaction_score" }, groupBy: { col: "agent" } }), "group");
+add("en", st, "How many tickets per priority?", A({ metric: { kind: "count" }, groupBy: { col: "priority" } }), "group");
+add("en", st, "Percentage of tickets resolved on first contact", A({ metric: rate(eq("resolved_first_contact", true)) }), "rate");
+
+writeFileSync("tests/interpreter/dev.json", JSON.stringify(cases, null, 2) + "\n");
+console.log(`${cases.length} casos escritos em tests/interpreter/dev.json`);

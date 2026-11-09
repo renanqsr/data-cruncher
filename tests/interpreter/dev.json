@@ -1,0 +1,1447 @@
+[
+  {
+    "id": "dev-pt-001",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual o total de vendas por região?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "regiao"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-pt-002",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quais os 5 produtos que mais faturaram?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "produto"
+        },
+        "limit": 5
+      }
+    },
+    "category": "top"
+  },
+  {
+    "id": "dev-pt-003",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quantos pedidos foram cancelados?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "status",
+            "op": "eq",
+            "value": "cancelado"
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-pt-004",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual a taxa de cancelamento?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "status",
+              "op": "eq",
+              "value": "cancelado"
+            }
+          ]
+        }
+      }
+    },
+    "category": "rate"
+  },
+  {
+    "id": "dev-pt-005",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual o ticket médio?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "avg",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "dev-pt-006",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual o tempo médio de entrega?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "avg_days_between",
+          "start": "data_pedido",
+          "end": "data_entrega"
+        }
+      }
+    },
+    "category": "duration"
+  },
+  {
+    "id": "dev-pt-007",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quantos pedidos tivemos por mês?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "data_pedido",
+          "bucket": "month"
+        }
+      }
+    },
+    "category": "trend"
+  },
+  {
+    "id": "dev-pt-008",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Como evoluiu o faturamento mês a mês?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "data_pedido",
+          "bucket": "month"
+        }
+      }
+    },
+    "category": "trend"
+  },
+  {
+    "id": "dev-pt-009",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quantos produtos diferentes vendemos?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "distinct",
+          "col": "produto"
+        }
+      }
+    },
+    "category": "distinct"
+  },
+  {
+    "id": "dev-pt-010",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual o percentual de devoluções por região?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "status",
+              "op": "eq",
+              "value": "devolvido"
+            }
+          ]
+        },
+        "groupBy": {
+          "col": "regiao"
+        }
+      }
+    },
+    "category": "rate"
+  },
+  {
+    "id": "dev-pt-011",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual foi a data do primeiro pedido?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "date_min",
+          "col": "data_pedido"
+        }
+      }
+    },
+    "category": "date"
+  },
+  {
+    "id": "dev-pt-012",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual região teve mais pedidos entregues?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "status",
+            "op": "eq",
+            "value": "entregue"
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "regiao"
+        },
+        "limit": 1
+      }
+    },
+    "category": "top"
+  },
+  {
+    "id": "dev-pt-013",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual região vendeu mais?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "regiao"
+        },
+        "limit": 1
+      },
+      "accept": [
+        {
+          "v": 1,
+          "filters": [],
+          "metric": {
+            "kind": "count"
+          },
+          "groupBy": {
+            "col": "regiao"
+          },
+          "limit": 1
+        }
+      ]
+    },
+    "category": "top"
+  },
+  {
+    "id": "dev-pt-014",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quanto faturamos em julho?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "data_pedido",
+            "op": "date_range",
+            "range": {
+              "from": "2026-07-01",
+              "to": "2026-08-01"
+            }
+          }
+        ],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "period"
+  },
+  {
+    "id": "dev-pt-015",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual o ticket médio por vendedor?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "avg",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "vendedor"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-pt-016",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quantos pedidos foram cancelados por região?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "status",
+            "op": "eq",
+            "value": "cancelado"
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "regiao"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-pt-017",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual vendedor tem a maior taxa de cancelamento?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "status",
+              "op": "eq",
+              "value": "cancelado"
+            }
+          ]
+        },
+        "groupBy": {
+          "col": "vendedor"
+        },
+        "limit": 1
+      }
+    },
+    "category": "rate"
+  },
+  {
+    "id": "dev-pt-018",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual o produto mais vendido em quantidade?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "quantidade"
+        },
+        "groupBy": {
+          "col": "produto"
+        },
+        "limit": 1
+      }
+    },
+    "category": "top"
+  },
+  {
+    "id": "dev-pt-019",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual a participação do Sudeste no faturamento?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "ratio",
+          "of": {
+            "sum": "valor"
+          },
+          "numerator": [
+            {
+              "col": "regiao",
+              "op": "eq",
+              "value": "Sudeste"
+            }
+          ]
+        }
+      },
+      "accept": [
+        {
+          "v": 1,
+          "filters": [],
+          "metric": {
+            "kind": "sum",
+            "col": "valor"
+          },
+          "groupBy": {
+            "col": "regiao"
+          },
+          "shareOfTotal": true
+        }
+      ]
+    },
+    "category": "share"
+  },
+  {
+    "id": "dev-pt-020",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual o maior pedido?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "max",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "dev-pt-021",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quantos dias em média leva a entrega no Nordeste?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "regiao",
+            "op": "eq",
+            "value": "Nordeste"
+          }
+        ],
+        "metric": {
+          "kind": "avg_days_between",
+          "start": "data_pedido",
+          "end": "data_entrega"
+        }
+      }
+    },
+    "category": "duration"
+  },
+  {
+    "id": "dev-pt-022",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quais vendedores venderam acima de 5000?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "vendedor"
+        },
+        "having": {
+          "op": "gt",
+          "value": 5000
+        }
+      }
+    },
+    "category": "having"
+  },
+  {
+    "id": "dev-pt-023",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Me mostra o faturamento",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "aggregate"
+  },
+  {
+    "id": "dev-pt-024",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "vendas do Bruno",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "vendedor",
+            "op": "eq",
+            "value": "Bruno"
+          }
+        ],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-pt-025",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual foi a receita total de notebooks?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "produto",
+            "op": "eq",
+            "value": "Notebook"
+          }
+        ],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-pt-026",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quantos pedidos não foram entregues?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "status",
+            "op": "neq",
+            "value": "entregue"
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-pt-027",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quantos clientes novos tivemos em 2025?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "cliente_novo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "col": "data_pedido",
+            "op": "date_range",
+            "range": {
+              "from": "2025-01-01",
+              "to": "2026-01-01"
+            }
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-pt-028",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual será o faturamento do próximo trimestre?",
+    "expect": {
+      "outcome": "refuse",
+      "reason": "forecast"
+    },
+    "category": "refuse"
+  },
+  {
+    "id": "dev-pt-029",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Por que os clientes estão insatisfeitos?",
+    "expect": {
+      "outcome": "refuse",
+      "reason": "causal"
+    },
+    "category": "refuse"
+  },
+  {
+    "id": "dev-pt-030",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Por que o faturamento caiu em setembro?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "data_pedido",
+          "base": {
+            "from": "2026-08-01",
+            "to": "2026-09-01"
+          },
+          "current": {
+            "from": "2026-09-01",
+            "to": "2026-10-01"
+          }
+        },
+        "explain": {
+          "dimensions": []
+        }
+      }
+    },
+    "category": "explain"
+  },
+  {
+    "id": "dev-pt-031",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Faturamento de agosto vs setembro",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "data_pedido",
+          "base": {
+            "from": "2026-08-01",
+            "to": "2026-09-01"
+          },
+          "current": {
+            "from": "2026-09-01",
+            "to": "2026-10-01"
+          }
+        }
+      }
+    },
+    "category": "compare"
+  },
+  {
+    "id": "dev-pt-032",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Compare o faturamento de 2025 com 2026",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "data_pedido",
+          "base": {
+            "from": "2025-01-01",
+            "to": "2026-01-01"
+          },
+          "current": {
+            "from": "2026-01-01",
+            "to": "2027-01-01"
+          }
+        }
+      }
+    },
+    "category": "compare"
+  },
+  {
+    "id": "dev-pt-033",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Por que as vendas caíram?",
+    "expect": {
+      "outcome": "clarify",
+      "missing": "periods"
+    },
+    "category": "clarify"
+  },
+  {
+    "id": "dev-pt-034",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Faturamento por região no último trimestre",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "data_pedido",
+            "op": "date_range",
+            "range": {
+              "from": "2026-07-01",
+              "to": "2026-10-01"
+            }
+          }
+        ],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "groupBy": {
+          "col": "regiao"
+        }
+      }
+    },
+    "category": "period"
+  },
+  {
+    "id": "dev-pt-035",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Faturamento do mês passado",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "data_pedido",
+            "op": "date_range",
+            "range": {
+              "from": "2026-10-01",
+              "to": "2026-11-01"
+            }
+          }
+        ],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        }
+      }
+    },
+    "category": "period"
+  },
+  {
+    "id": "dev-pt-036",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Qual o lucro por região?",
+    "expect": {
+      "outcome": "refuse",
+      "reason": "no_such_data"
+    },
+    "category": "refuse"
+  },
+  {
+    "id": "dev-pt-037",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quantos pedidos acima de R$ 1.000?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "valor",
+            "op": "gt",
+            "value": 1000
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-pt-038",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Quantos pedidos com desconto acima de 10%?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "desconto",
+            "op": "gt",
+            "value": 0.1
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-pt-039",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Faturamento comparado com a versão anterior do arquivo",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "valor"
+        },
+        "compare": {
+          "kind": "versions",
+          "base": "previous"
+        }
+      }
+    },
+    "category": "compare"
+  },
+  {
+    "id": "dev-pt-040",
+    "lang": "pt",
+    "dataset": "vendas",
+    "question": "Taxa de cancelamento no Sul",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "regiao",
+            "op": "eq",
+            "value": "Sul"
+          }
+        ],
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "status",
+              "op": "eq",
+              "value": "cancelado"
+            }
+          ]
+        }
+      }
+    },
+    "category": "rate"
+  },
+  {
+    "id": "dev-pt-041",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "Qual o tempo médio de resolução dos chamados?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "avg_days_between",
+          "start": "aberto_em",
+          "end": "fechado_em"
+        }
+      }
+    },
+    "category": "duration"
+  },
+  {
+    "id": "dev-pt-042",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "Quantos chamados por categoria?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "categoria"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-pt-043",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "Qual a nota média de satisfação por agente?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "avg",
+          "col": "nota_satisfacao"
+        },
+        "groupBy": {
+          "col": "agente"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-pt-044",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "Qual o percentual de chamados resolvidos no primeiro contato?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "resolvido_primeiro_contato",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      }
+    },
+    "category": "rate"
+  },
+  {
+    "id": "dev-pt-045",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "Quantos chamados não foram resolvidos no primeiro contato?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "resolvido_primeiro_contato",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-pt-046",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "Quais os 3 agentes com mais chamados?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "agente"
+        },
+        "limit": 3
+      }
+    },
+    "category": "top"
+  },
+  {
+    "id": "dev-pt-047",
+    "lang": "pt",
+    "dataset": "chamados",
+    "question": "Tempo médio de primeira resposta por canal",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "avg",
+          "col": "tempo_primeira_resposta_min"
+        },
+        "groupBy": {
+          "col": "canal"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-en-048",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "What is the total revenue by region?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "groupBy": {
+          "col": "region"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-en-049",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "How many orders were canceled?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "status",
+            "op": "eq",
+            "value": "canceled"
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-en-050",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "What is the cancellation rate?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "status",
+              "op": "eq",
+              "value": "canceled"
+            }
+          ]
+        }
+      }
+    },
+    "category": "rate"
+  },
+  {
+    "id": "dev-en-051",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "Average order value by sales rep",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "avg",
+          "col": "amount"
+        },
+        "groupBy": {
+          "col": "sales_rep"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-en-052",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "Top 3 products by revenue",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "groupBy": {
+          "col": "product"
+        },
+        "limit": 3
+      }
+    },
+    "category": "top"
+  },
+  {
+    "id": "dev-en-053",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "Revenue in July",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "order_date",
+            "op": "date_range",
+            "range": {
+              "from": "2026-07-01",
+              "to": "2026-08-01"
+            }
+          }
+        ],
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        }
+      }
+    },
+    "category": "period"
+  },
+  {
+    "id": "dev-en-054",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "Why did revenue drop in September?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "order_date",
+          "base": {
+            "from": "2026-08-01",
+            "to": "2026-09-01"
+          },
+          "current": {
+            "from": "2026-09-01",
+            "to": "2026-10-01"
+          }
+        },
+        "explain": {
+          "dimensions": []
+        }
+      }
+    },
+    "category": "explain"
+  },
+  {
+    "id": "dev-en-055",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "Revenue this year vs last year",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "compare": {
+          "kind": "periods",
+          "col": "order_date",
+          "base": {
+            "from": "2025-01-01",
+            "to": "2026-01-01"
+          },
+          "current": {
+            "from": "2026-01-01",
+            "to": "2027-01-01"
+          }
+        }
+      }
+    },
+    "category": "compare"
+  },
+  {
+    "id": "dev-en-056",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "How many new customers in 2025?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [
+          {
+            "col": "new_customer",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "col": "order_date",
+            "op": "date_range",
+            "range": {
+              "from": "2025-01-01",
+              "to": "2026-01-01"
+            }
+          }
+        ],
+        "metric": {
+          "kind": "count"
+        }
+      }
+    },
+    "category": "filter"
+  },
+  {
+    "id": "dev-en-057",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "Average delivery time",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "avg_days_between",
+          "start": "order_date",
+          "end": "delivery_date"
+        }
+      }
+    },
+    "category": "duration"
+  },
+  {
+    "id": "dev-en-058",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "Monthly revenue",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "sum",
+          "col": "amount"
+        },
+        "groupBy": {
+          "col": "order_date",
+          "bucket": "month"
+        }
+      }
+    },
+    "category": "trend"
+  },
+  {
+    "id": "dev-en-059",
+    "lang": "en",
+    "dataset": "sales",
+    "question": "What will sales be next month?",
+    "expect": {
+      "outcome": "refuse",
+      "reason": "forecast"
+    },
+    "category": "refuse"
+  },
+  {
+    "id": "dev-en-060",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "Average satisfaction score by agent",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "avg",
+          "col": "satisfaction_score"
+        },
+        "groupBy": {
+          "col": "agent"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-en-061",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "How many tickets per priority?",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "count"
+        },
+        "groupBy": {
+          "col": "priority"
+        }
+      }
+    },
+    "category": "group"
+  },
+  {
+    "id": "dev-en-062",
+    "lang": "en",
+    "dataset": "support-tickets",
+    "question": "Percentage of tickets resolved on first contact",
+    "expect": {
+      "outcome": "answer",
+      "spec": {
+        "v": 1,
+        "filters": [],
+        "metric": {
+          "kind": "ratio",
+          "of": "rows",
+          "numerator": [
+            {
+              "col": "resolved_first_contact",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      }
+    },
+    "category": "rate"
+  }
+]
