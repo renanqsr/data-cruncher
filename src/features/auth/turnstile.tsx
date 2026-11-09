@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 declare global {
   interface Window {
@@ -42,6 +42,7 @@ export function Turnstile({ onToken, action }: { onToken: (token: string | null)
   const ref = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
   const callback = useRef(onToken);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     callback.current = onToken;
@@ -60,10 +61,17 @@ export function Turnstile({ onToken, action }: { onToken: (token: string | null)
           appearance: "interaction-only",
           callback: (token: string) => callback.current(token),
           "expired-callback": () => callback.current(null),
-          "error-callback": () => callback.current(null),
+          "error-callback": () => {
+            callback.current(null);
+            setFailed(true);
+          },
         });
       })
-      .catch(() => callback.current(null));
+      .catch((error: unknown) => {
+        console.error("turnstile", error);
+        callback.current(null);
+        setFailed(true);
+      });
     return () => {
       cancelled = true;
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
@@ -73,6 +81,7 @@ export function Turnstile({ onToken, action }: { onToken: (token: string | null)
   return (
     <div>
       <div ref={ref} />
+      {failed ? <p role="alert" className="text-sm text-danger">{t("captchaFailed")}</p> : null}
       <noscript>{t("captchaLoading")}</noscript>
     </div>
   );
@@ -81,4 +90,40 @@ export function Turnstile({ onToken, action }: { onToken: (token: string | null)
 /** Reinicia o widget depois de um envio (cada token vale uma vez). */
 export function resetTurnstile() {
   window.turnstile?.reset();
+}
+
+/**
+ * Estado do captcha para um formulário. Se a pessoa clicar antes de o token chegar (o Turnstile
+ * leva alguns segundos), `waitForToken` espera em vez de mostrar erro; só desiste após 20 s.
+ */
+export function useCaptcha() {
+  const token = useRef<string | null>(null);
+  const waiters = useRef<Array<(value: string | null) => void>>([]);
+  const onToken = useCallback((value: string | null) => {
+    token.current = value;
+    if (value) for (const resolve of waiters.current.splice(0)) resolve(value);
+  }, []);
+  const waitForToken = useCallback(
+    (ms = 20_000) =>
+      token.current
+        ? Promise.resolve(token.current)
+        : new Promise<string | null>((resolve) => {
+            const done = (value: string | null) => {
+              clearTimeout(timer);
+              resolve(value);
+            };
+            const timer = setTimeout(() => {
+              waiters.current = waiters.current.filter((w) => w !== done);
+              resolve(null);
+            }, ms);
+            waiters.current.push(done);
+          }),
+    [],
+  );
+  /** Cada token vale uma vez: depois do envio, descarta e pede outro. */
+  const consume = useCallback(() => {
+    token.current = null;
+    resetTurnstile();
+  }, []);
+  return { onToken, waitForToken, consume };
 }

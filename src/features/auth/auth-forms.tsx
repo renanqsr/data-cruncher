@@ -6,7 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { getBrowserSupabase } from "@/data/supabase/browser";
 import { Button, Field, Notice, TextLink } from "@/ui/primitives";
 import { authErrorKey, type AuthErrorKey } from "./errors";
-import { resetTurnstile, Turnstile } from "./turnstile";
+import { Turnstile, useCaptcha } from "./turnstile";
 
 /** Só aceita destinos internos (evita redirecionamento aberto). */
 export function safeNext(next: string | null | undefined, fallback = "/app") {
@@ -29,7 +29,7 @@ export function SignInForm({ next }: { next?: string }) {
   const t = useTranslations("auth");
   const router = useRouter();
   const error = useAuthError();
-  const [captcha, setCaptcha] = useState<string | null>(null);
+  const captcha = useCaptcha();
   const [busy, setBusy] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -39,13 +39,16 @@ export function SignInForm({ next }: { next?: string }) {
     const password = String(data.get("password") ?? "");
     if (!isEmail(email)) return error.set("email_invalid");
     if (!password) return error.set("password_required");
-    if (!captcha) return error.set("captcha_required");
     setBusy(true);
     error.clear();
-    const { error: authError } = await getBrowserSupabase().auth.signInWithPassword({ email, password, options: { captchaToken: captcha } });
+    const captchaToken = await captcha.waitForToken();
+    if (!captchaToken) {
+      setBusy(false);
+      return error.set("captcha_required");
+    }
+    const { error: authError } = await getBrowserSupabase().auth.signInWithPassword({ email, password, options: { captchaToken } });
     setBusy(false);
-    resetTurnstile();
-    setCaptcha(null);
+    captcha.consume();
     if (authError) return error.setFrom(authError);
     router.replace(safeNext(next));
     router.refresh();
@@ -56,7 +59,7 @@ export function SignInForm({ next }: { next?: string }) {
       {error.message ? <Notice tone="danger">{error.message}</Notice> : null}
       <Field label={t("email")} name="email" type="email" autoComplete="email" required />
       <Field label={t("password")} name="password" type="password" autoComplete="current-password" required />
-      <Turnstile action="login" onToken={setCaptcha} />
+      <Turnstile action="login" onToken={captcha.onToken} />
       <Button type="submit" disabled={busy}>
         {t("signInSubmit")}
       </Button>
@@ -71,7 +74,7 @@ export function SignUpForm() {
   const t = useTranslations("auth");
   const locale = useLocale();
   const error = useAuthError();
-  const [captcha, setCaptcha] = useState<string | null>(null);
+  const captcha = useCaptcha();
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
@@ -82,17 +85,20 @@ export function SignUpForm() {
     const password = String(data.get("password") ?? "");
     if (!isEmail(email)) return error.set("email_invalid");
     if (password.length < 10 || !/[a-zA-Z]/.test(password) || !/\d/.test(password)) return error.set("weak_password");
-    if (!captcha) return error.set("captcha_required");
     setBusy(true);
     error.clear();
+    const captchaToken = await captcha.waitForToken();
+    if (!captchaToken) {
+      setBusy(false);
+      return error.set("captcha_required");
+    }
     const { error: authError } = await getBrowserSupabase().auth.signUp({
       email,
       password,
-      options: { captchaToken: captcha, emailRedirectTo: confirmUrl(), data: { locale } },
+      options: { captchaToken, emailRedirectTo: confirmUrl(), data: { locale } },
     });
     setBusy(false);
-    resetTurnstile();
-    setCaptcha(null);
+    captcha.consume();
     if (authError) return error.setFrom(authError);
     // Com confirmação ligada, e-mail já cadastrado devolve sucesso falso (sem identidades):
     // mostramos a mesma mensagem genérica para não revelar quem tem conta.
@@ -106,7 +112,7 @@ export function SignUpForm() {
       {error.message ? <Notice tone="danger">{error.message}</Notice> : null}
       <Field label={t("email")} name="email" type="email" autoComplete="email" required />
       <Field label={t("password")} name="password" type="password" autoComplete="new-password" hint={t("passwordHint")} required />
-      <Turnstile action="signup" onToken={setCaptcha} />
+      <Turnstile action="signup" onToken={captcha.onToken} />
       <Button type="submit" disabled={busy}>
         {t("signUpSubmit")}
       </Button>
@@ -185,7 +191,7 @@ export function CheckEmail({ email, kind }: { email: string; kind: "signup" | "r
 export function ForgotPasswordForm() {
   const t = useTranslations("auth");
   const error = useAuthError();
-  const [captcha, setCaptcha] = useState<string | null>(null);
+  const captcha = useCaptcha();
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
@@ -193,16 +199,19 @@ export function ForgotPasswordForm() {
     event.preventDefault();
     const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
     if (!isEmail(email)) return error.set("email_invalid");
-    if (!captcha) return error.set("captcha_required");
     setBusy(true);
     error.clear();
+    const captchaToken = await captcha.waitForToken();
+    if (!captchaToken) {
+      setBusy(false);
+      return error.set("captcha_required");
+    }
     const { error: authError } = await getBrowserSupabase().auth.resetPasswordForEmail(email, {
       redirectTo: confirmUrl(),
-      captchaToken: captcha,
+      captchaToken,
     });
     setBusy(false);
-    resetTurnstile();
-    setCaptcha(null);
+    captcha.consume();
     if (authError) return error.setFrom(authError);
     setSentTo(email);
   }
@@ -214,7 +223,7 @@ export function ForgotPasswordForm() {
       <p className="text-muted">{t("forgotBody")}</p>
       {error.message ? <Notice tone="danger">{error.message}</Notice> : null}
       <Field label={t("email")} name="email" type="email" autoComplete="email" required />
-      <Turnstile action="recovery" onToken={setCaptcha} />
+      <Turnstile action="recovery" onToken={captcha.onToken} />
       <Button type="submit" disabled={busy}>
         {t("forgotSubmit")}
       </Button>
@@ -286,17 +295,20 @@ export function DemoButton() {
   const t = useTranslations("auth");
   const router = useRouter();
   const error = useAuthError();
-  const [captcha, setCaptcha] = useState<string | null>(null);
+  const captcha = useCaptcha();
   const [busy, setBusy] = useState(false);
 
   async function start() {
-    if (!captcha) return error.set("captcha_required");
     setBusy(true);
     error.clear();
-    const { error: authError } = await getBrowserSupabase().auth.signInAnonymously({ options: { captchaToken: captcha } });
+    const captchaToken = await captcha.waitForToken();
+    if (!captchaToken) {
+      setBusy(false);
+      return error.set("captcha_required");
+    }
+    const { error: authError } = await getBrowserSupabase().auth.signInAnonymously({ options: { captchaToken } });
     setBusy(false);
-    resetTurnstile();
-    setCaptcha(null);
+    captcha.consume();
     if (authError) return error.setFrom(authError);
     router.replace("/app?demo=1");
     router.refresh();
@@ -305,7 +317,7 @@ export function DemoButton() {
   return (
     <div className="flex flex-col gap-2">
       {error.message ? <Notice tone="danger">{error.message}</Notice> : null}
-      <Turnstile action="demo" onToken={setCaptcha} />
+      <Turnstile action="demo" onToken={captcha.onToken} />
       <Button variant="secondary" onClick={start} disabled={busy}>
         {t("tryDemo")}
       </Button>

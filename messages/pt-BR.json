@@ -75,7 +75,8 @@
       "session_expired": "Sua sessão expirou. Entre de novo para continuar.",
       "network": "Sem conexão com o servidor. Verifique a internet e tente de novo.",
       "unknown": "Algo deu errado do nosso lado. Tente de novo em instantes."
-    }
+    },
+    "captchaFailed": "A verificação de segurança não carregou. Desative bloqueadores para challenges.cloudflare.com e recarregue a página."
   },
   "site": {
     "credit": "Criado por renanqsr",
@@ -106,7 +107,9 @@
     "emptyBody": "Envie uma planilha (CSV ou Excel) ou use os dados de exemplo para ver como funciona em um minuto.",
     "useSamples": "Usar dados de exemplo",
     "loadingSamples": "Preparando os dados de exemplo…",
-    "uploadFile": "Enviar arquivo"
+    "uploadFile": "Enviar arquivo",
+    "askEnterHint": "Enter envia; Shift+Enter quebra a linha.",
+    "suggestions": "Experimente:"
   },
   "data": {
     "title": "Dados",
@@ -127,17 +130,22 @@
     "deleteVersion": "Apagar esta versão",
     "deleteDataset": "Apagar arquivo",
     "confirmDelete": "Apagar de verdade? Os relatórios publicados continuam, com um aviso de que o arquivo foi apagado.",
-    "statusReady": "pronta",
-    "statusUploading": "enviando",
-    "statusFailed": "falhou",
-    "statusDeleted": "apagada",
     "usage": "{used} de {quota} usados",
     "terms": "Dicionário de termos",
     "termsIntro": "Ensine o que as palavras do seu negócio significam nestes dados (ex.: \"faturamento\" = coluna valor).",
     "termWord": "Palavra",
     "termColumn": "Coluna",
     "termAdd": "Adicionar termo",
-    "termEmpty": "Nenhum termo ensinado ainda."
+    "termEmpty": "Nenhum termo ensinado ainda.",
+    "status_ready": "pronta",
+    "status_uploading": "envio em andamento",
+    "status_failed": "envio falhou",
+    "status_deleted": "apagada",
+    "failedHint": "envie o arquivo de novo abaixo; nada ficou gravado pela metade.",
+    "files": "Seus arquivos",
+    "distinct": "Distintos",
+    "empties": "Vazios",
+    "termRemove": "Remover"
   },
   "upload": {
     "dropTitle": "Arraste o arquivo aqui ou escolha no computador",
@@ -199,6 +207,44 @@
     "not_authenticated": "Sua sessão expirou. Entre de novo para continuar.",
     "network": "Sem conexão com o servidor. Verifique a internet e tente de novo.",
     "engine": "O motor de cálculo não carregou neste navegador. Recarregue a página; se continuar, tente outro navegador.",
-    "unknown": "Algo deu errado do nosso lado. Tente de novo em instantes."
+    "unknown": "Algo deu errado do nosso lado. Tente de novo em instantes.",
+    "load_failed": "Não conseguimos carregar esta página. Recarregue; se continuar, entre de novo.",
+    "samples_failed": "Os dados de exemplo não carregaram. Verifique a internet e tente de novo.",
+    "dataset_not_found": "Este arquivo não existe mais (pode ter sido apagado).",
+    "version_not_found": "Esta versão não existe mais ou ainda não está pronta.",
+    "version_not_ready": "A versão escolhida ainda não está pronta. Escolha outra ou aguarde o envio terminar.",
+    "invalid_name": "Dê um nome de 1 a 200 caracteres.",
+    "invalid_term": "Escreva a palavra (até 80 caracteres) e escolha a coluna.",
+    "term_limit": "Este arquivo já tem 200 termos. Remova algum para ensinar outro.",
+    "term_not_found": "Este termo já tinha sido removido.",
+    "upload_expired": "O envio demorou demais e a reserva expirou. Envie de novo.",
+    "upload_incomplete": "O arquivo não chegou inteiro ao servidor. Envie de novo.",
+    "invalid_question": "Escreva a pergunta (até 1.000 caracteres).",
+    "investigation_not_found": "Esta pergunta não existe mais.",
+    "too_many_investigations": "Muitas perguntas em pouco tempo. Espere alguns minutos.",
+    "too_many_analyses": "Muitos cálculos em pouco tempo. Espere alguns minutos.",
+    "analysis_limit": "Esta pergunta já tem análises demais. Abra uma pergunta nova.",
+    "analysis_not_found": "Esta análise não existe mais.",
+    "invalid_spec": "A análise montada não é válida. Ajuste os campos e tente de novo.",
+    "invalid_analysis": "O resultado não pôde ser gravado. Recalcule e tente de novo.",
+    "invalid_versions": "As versões escolhidas não são deste arquivo.",
+    "invalid_conclusions": "Revise as conclusões: cada uma precisa de texto (até 2.000 caracteres).",
+    "conclusion_needs_evidence": "Cada conclusão precisa apontar para pelo menos uma evidência.",
+    "report_needs_conclusion": "Escreva pelo menos uma conclusão antes de publicar.",
+    "too_many_reports": "Muitos relatórios publicados hoje. Tente amanhã.",
+    "demo_cannot_share": "Na demonstração não dá para criar link público. Crie uma conta (seus dados vão junto).",
+    "report_not_found": "Este relatório não existe mais.",
+    "no_workspace": "Sua área de trabalho não foi encontrada. Saia e entre de novo.",
+    "invalid_format": "Formato de arquivo não aceito.",
+    "invalid_filename": "Nome de arquivo inválido.",
+    "invalid_hash": "O arquivo mudou durante o envio. Envie de novo.",
+    "version_not_uploading": "Esta versão não está mais em envio.",
+    "invalid_metadata": "Os dados lidos do arquivo não puderam ser gravados. Envie de novo."
+  },
+  "samples": {
+    "vendas": "Vendas (exemplo)",
+    "chamados": "Chamados de suporte (exemplo)",
+    "sales": "Sales (exemplo)",
+    "support-tickets": "Support tickets (exemplo)"
   }
 }

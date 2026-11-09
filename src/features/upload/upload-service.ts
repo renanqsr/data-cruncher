@@ -67,6 +67,7 @@ export async function analyzeFile(prepared: PreparedFile, datasetName: string, l
     });
   } catch (error) {
     const code = (error as { code?: string }).code;
+    console.error("analyzeFile", error);
     if (code === "too_many_columns" || code === "no_rows" || code === "empty_file") throw new UploadError(code);
     throw new UploadError("unreadable");
   }
@@ -76,9 +77,17 @@ export async function analyzeFile(prepared: PreparedFile, datasetName: string, l
  * Grava a versão: reserva (cota no banco) → envia original e Parquet → conclui.
  * Qualquer falha depois da reserva marca a versão como falha (os arquivos vão para a fila de exclusão).
  */
-export async function commitVersion(params: { datasetId?: string; datasetName: string; prepared: PreparedFile; result: IngestResult }): Promise<{ datasetId: string; versionId: string; versionNumber: number }> {
+export async function commitVersion(params: {
+  datasetId?: string;
+  datasetName: string;
+  prepared: PreparedFile;
+  result: IngestResult;
+  sampleKey?: string;
+}): Promise<{ datasetId: string; versionId: string; versionNumber: number }> {
   const { prepared, result } = params;
-  const datasetId = params.datasetId ?? (await rpc("create_dataset", { p_name: params.datasetName }));
+  const datasetId =
+    params.datasetId ??
+    (await rpc("create_dataset", params.sampleKey ? { p_name: params.datasetName, p_source: "sample", p_sample_key: params.sampleKey } : { p_name: params.datasetName }));
   const normalizedSha = await sha256Hex(result.parquet);
   const reservation = (await rpc("reserve_version", {
     p_dataset_id: datasetId,
@@ -108,7 +117,10 @@ export async function commitVersion(params: { datasetId?: string; datasetName: s
       p_engine_version: `duckdb-wasm ${DUCKDB_WASM_PACKAGE} / ${DUCKDB_CORE}`,
     } as never);
   } catch (error) {
-    await rpc("fail_version", { p_version_id: reservation.version_id, p_reason: error instanceof RpcError ? error.code : "upload_failed" }).catch(() => undefined);
+    // Se marcar a falha também falhar, a reserva expira sozinha (cron); o erro original é o que a pessoa vê.
+    await rpc("fail_version", { p_version_id: reservation.version_id, p_reason: error instanceof RpcError ? error.code : "upload_failed" }).catch((markError: unknown) =>
+      console.error("fail_version", markError),
+    );
     throw error;
   }
   await putCached(normalizedSha, result.parquet);

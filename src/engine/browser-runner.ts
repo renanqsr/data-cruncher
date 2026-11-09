@@ -40,7 +40,8 @@ async function create(): Promise<DuckRunner> {
       return db.copyFileToBuffer(name);
     },
     async dropFile(name) {
-      await db.dropFile(name).catch(() => undefined);
+      // Arquivo já ausente não é erro: o objetivo (não estar registrado) foi atingido.
+      await db.dropFile(name).catch((error: unknown) => console.warn("dropFile", name, error));
     },
   };
 }
@@ -49,5 +50,6 @@ async function create(): Promise<DuckRunner> {
 export function prefetchEngine() {
   if (typeof window === "undefined") return;
   const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
-  idle(() => void getBrowserRunner().catch(() => undefined));
+  // Falha aqui não é mostrada: a tela que precisar do motor tenta de novo e mostra o erro.
+  idle(() => void getBrowserRunner().catch((error: unknown) => console.warn("prefetchEngine", error)));
 }

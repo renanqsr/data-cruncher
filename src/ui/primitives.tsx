@@ -12,6 +12,7 @@ const variants = {
   primary: "bg-accent text-on-accent hover:bg-accent-strong",
   secondary: "border border-ink text-ink hover:bg-surface",
   quiet: "px-0 text-ink underline underline-offset-4 hover:text-accent",
+  danger: "bg-danger text-on-accent hover:opacity-90",
 } as const;
 
 type Variant = keyof typeof variants;

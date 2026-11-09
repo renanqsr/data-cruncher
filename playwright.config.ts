@@ -6,6 +6,8 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
+  // O modo dev compila cada página na primeira visita (alguns segundos).
+  expect: { timeout: 15_000 },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL,

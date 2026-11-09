@@ -75,7 +75,8 @@
       "session_expired": "Your session expired. Sign in again to continue.",
       "network": "No connection to the server. Check your internet and try again.",
       "unknown": "Something went wrong on our side. Try again in a moment."
-    }
+    },
+    "captchaFailed": "The security check didn't load. Allow challenges.cloudflare.com in your blockers and reload the page."
   },
   "site": {
     "credit": "Built by renanqsr",
@@ -106,7 +107,9 @@
     "emptyBody": "Upload a spreadsheet (CSV or Excel) or use the sample data to see how it works in a minute.",
     "useSamples": "Use sample data",
     "loadingSamples": "Preparing the sample data…",
-    "uploadFile": "Upload file"
+    "uploadFile": "Upload file",
+    "askEnterHint": "Enter sends; Shift+Enter adds a line.",
+    "suggestions": "Try:"
   },
   "data": {
     "title": "Data",
@@ -127,17 +130,22 @@
     "deleteVersion": "Delete this version",
     "deleteDataset": "Delete file",
     "confirmDelete": "Really delete? Published reports stay, with a notice that the file was deleted.",
-    "statusReady": "ready",
-    "statusUploading": "uploading",
-    "statusFailed": "failed",
-    "statusDeleted": "deleted",
     "usage": "{used} of {quota} used",
     "terms": "Terms dictionary",
     "termsIntro": "Teach what your business words mean in this data (e.g. \"revenue\" = column amount).",
     "termWord": "Word",
     "termColumn": "Column",
     "termAdd": "Add term",
-    "termEmpty": "No terms taught yet."
+    "termEmpty": "No terms taught yet.",
+    "status_ready": "ready",
+    "status_uploading": "upload in progress",
+    "status_failed": "upload failed",
+    "status_deleted": "deleted",
+    "failedHint": "upload the file again below; nothing was half-saved.",
+    "files": "Your files",
+    "distinct": "Distinct",
+    "empties": "Empty",
+    "termRemove": "Remove"
   },
   "upload": {
     "dropTitle": "Drag the file here or pick it from your computer",
@@ -199,6 +207,44 @@
     "not_authenticated": "Your session expired. Sign in again to continue.",
     "network": "No connection to the server. Check your connection and try again.",
     "engine": "The calculation engine didn't load in this browser. Reload the page; if it persists, try another browser.",
-    "unknown": "Something went wrong on our side. Try again in a moment."
+    "unknown": "Something went wrong on our side. Try again in a moment.",
+    "load_failed": "We couldn't load this page. Reload it; if it persists, sign in again.",
+    "samples_failed": "The sample data didn't load. Check your connection and try again.",
+    "dataset_not_found": "This file no longer exists (it may have been deleted).",
+    "version_not_found": "This version no longer exists or isn't ready yet.",
+    "version_not_ready": "The chosen version isn't ready yet. Pick another or wait for the upload to finish.",
+    "invalid_name": "Use a name between 1 and 200 characters.",
+    "invalid_term": "Type the word (up to 80 characters) and pick the column.",
+    "term_limit": "This file already has 200 terms. Remove one to teach another.",
+    "term_not_found": "This term had already been removed.",
+    "upload_expired": "The upload took too long and the reservation expired. Upload again.",
+    "upload_incomplete": "The file didn't fully reach the server. Upload again.",
+    "invalid_question": "Type your question (up to 1,000 characters).",
+    "investigation_not_found": "This question no longer exists.",
+    "too_many_investigations": "Too many questions in a short time. Wait a few minutes.",
+    "too_many_analyses": "Too many calculations in a short time. Wait a few minutes.",
+    "analysis_limit": "This question already has too many analyses. Start a new question.",
+    "analysis_not_found": "This analysis no longer exists.",
+    "invalid_spec": "The analysis isn't valid. Adjust the fields and try again.",
+    "invalid_analysis": "The result couldn't be saved. Recalculate and try again.",
+    "invalid_versions": "The chosen versions don't belong to this file.",
+    "invalid_conclusions": "Review the conclusions: each needs text (up to 2,000 characters).",
+    "conclusion_needs_evidence": "Each conclusion must point to at least one piece of evidence.",
+    "report_needs_conclusion": "Write at least one conclusion before publishing.",
+    "too_many_reports": "Too many reports published today. Try tomorrow.",
+    "demo_cannot_share": "Public links aren't available in the demo. Create an account (your data comes along).",
+    "report_not_found": "This report no longer exists.",
+    "no_workspace": "Your workspace wasn't found. Sign out and back in.",
+    "invalid_format": "File format not accepted.",
+    "invalid_filename": "Invalid file name.",
+    "invalid_hash": "The file changed during upload. Upload again.",
+    "version_not_uploading": "This version is no longer uploading.",
+    "invalid_metadata": "The data read from the file couldn't be saved. Upload again."
+  },
+  "samples": {
+    "vendas": "Vendas (sample)",
+    "chamados": "Chamados (sample)",
+    "sales": "Sales (sample)",
+    "support-tickets": "Support tickets (sample)"
   }
 }
