@@ -1,4 +1,5 @@
 // DuckDB-WASM em Node (build "blocking") para os testes: mesmo motor do navegador.
+import { rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import type { DuckRunner } from "@/engine/runner";
@@ -65,6 +66,8 @@ async function create(): Promise<DuckRunner> {
       } catch {
         // arquivo já removido: nada a fazer
       }
+      // No Node, COPY TO grava de verdade na pasta atual: apaga o Parquet temporário da leitura.
+      if (/^norm_[0-9a-f]{8}.parquet$/.test(name)) rmSync(name, { force: true });
     },
   };
 }

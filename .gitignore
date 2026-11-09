@@ -37,3 +37,6 @@ next-env.d.ts
 Thumbs.db
 *.pem
 npm-debug.log*
+
+# Parquet temporário de testes em Node
+/norm_*.parquet
