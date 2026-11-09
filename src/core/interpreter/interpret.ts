@@ -57,9 +57,9 @@ const idxOf = (ts: Token[], words: string[]) => ts.findIndex((t) => words.includ
 const W = {
   forecast: ["previsao", "prever", "preve", "projecao", "projetar", "estimativa", "forecast", "predict", "prediction", "projection", "will", "vai", "vamos", "irao", "ira", "proximo", "proxima", "proximos", "next", "futuro", "future"],
   why: ["pq", "porque", "por que", "motivo", "causa", "causou", "explica", "explique", "why", "cause", "caused", "explain", "reason"],
-  change: ["caiu", "cairam", "caindo", "queda", "subiu", "subiram", "cresceu", "cresceram", "crescimento", "aumentou", "aumento", "diminuiu", "diminuicao", "piorou", "melhorou", "mudou", "variou", "drop", "dropped", "fell", "fall", "decline", "declined", "rose", "rise", "grew", "growth", "increase", "increased", "decrease", "decreased", "changed", "change", "down", "up"],
+  change: ["caiu", "cairam", "caindo", "queda", "subiu", "subiram", "cresceu", "cresceram", "crescimento", "aumentou", "aumento", "diminuiu", "diminuicao", "piorou", "melhorou", "mudou", "variou", "drop", "dropped", "fell", "fall", "decline", "declined", "rose", "rise", "grew", "growth", "increase", "increased", "decrease", "decreased", "changed", "change", "down", "up", "spike", "spiked", "spikes", "jump", "jumped", "surge", "surged", "plunge", "plunged", "dip", "dipped", "tank", "tanked", "disparou", "dispararam", "despencou", "despencaram", "aumentaram", "diminuiram"],
   count: ["quantos", "quantas", "numero", "contagem", "many", "number", "count"],
-  sum: ["total", "soma", "somar", "somatorio", "faturamento", "faturou", "faturaram", "faturamos", "receita", "vendemos", "venderam", "vendeu", "arrecadou", "revenue", "sum", "sold", "sell", "earned", "made", "make", "makes", "brought", "bring", "much", "gmv"],
+  sum: ["total", "soma", "somar", "somatorio", "faturamento", "faturou", "faturaram", "faturamos", "receita", "vendemos", "venderam", "vendeu", "vendido", "vendidos", "vendida", "vendidas", "arrecadou", "revenue", "sum", "sold", "sell", "earned", "made", "make", "makes", "brought", "bring", "much", "gmv"],
   avg: ["media", "medio", "medios", "medias", "average", "mean", "avg", "aov", "tipico", "typical"],
   max: ["maior", "maiores", "maximo", "maxima", "mais", "caro", "highest", "biggest", "largest", "max", "maximum", "top", "most", "best", "melhor", "melhores", "lider"],
   min: ["menor", "menores", "minimo", "minima", "menos", "barato", "lowest", "smallest", "min", "minimum", "least", "worst", "pior", "piores", "bottom", "fewest"],
@@ -167,14 +167,36 @@ export function interpret(input: InterpretInput): Interpretation {
       (has(tokens, ["tempo", "time"]) && (has(tokens, W.avg) || has(tokens, ["quanto", "how", "entrega", "resolucao", "resolver", "fechar", "delivery", "resolution", "resolve", "close", "ship", "shipping"]))) ||
       (has(tokens, ["dias", "days"]) && has(tokens, W.avg)));
 
-  // 4. Valores do arquivo (filtros): "Sul", "cancelados", "novos clientes" (booleanos pelo nome da coluna)
   const filters: Filter[] = [...termFilters];
+  // 4a. "sem desconto", "without a discount", "missing a delivery date" → coluna vazia
+  const NULL_WORDS = ["sem", "without", "missing", "faltando", "falta", "didnt", "dont", "doesnt", "havent", "no", "nao"];
+  const FILLER = ["get", "got", "have", "has", "had", "a", "an", "the", "um", "uma", "tem", "teve", "tiveram", "receberam", "receive", "received", "any", "nenhum", "nenhuma", "de"];
+  for (const t of tokens) {
+    if (!NULL_WORDS.includes(t.t) || consumed.has(t.index)) continue;
+    for (let j = t.index + 1; j <= Math.min(tokens.length - 1, t.index + 4); j++) {
+      const w = tokens[j]!.t;
+      if (FILLER.includes(w)) continue;
+      const col = cols.find((c) => c.nullCount > 0 && nameParts(c.name).some((p) => p === w || stem(p) === stem(w)));
+      const next = tokens[j + 1]?.t ?? "";
+      const valueToo = cols.some((c) => c.type === "text" && c.topValues?.some((tv) => related(norm(String(tv.value)), w)));
+      if (col && (!valueToo || (next && nameParts(col.name).some((p) => p === next || stem(p) === stem(next))))) {
+        filters.push({ col: col.name, op: "is_null" });
+        const span = [t.index];
+        for (let k = t.index + 1; k <= j; k++) span.push(k);
+        if (next && nameParts(col.name).some((p) => p === next || stem(p) === stem(next))) span.push(j + 1);
+        mark(span, "filter", `${col.name} vazio`);
+      }
+      break;
+    }
+  }
+
+  // 4. Valores do arquivo (filtros): "Sul", "cancelados", "novos clientes" (booleanos pelo nome da coluna)
   const valueHits = new Map<string, { values: Array<string | boolean>; negated: boolean; idx: number[] }>();
   const negatedAt = (i: number) => {
     for (let k = i - 1; k >= Math.max(0, i - 3); k--) {
       const w = tokens[k]!.t;
       if (W.negation.includes(w) || (lang === "en" && w === "no")) return true;
-      if (["foram", "foi", "sao", "estao", "esta", "were", "was", "are", "is", "been", "o", "a", "os", "as", "ainda", "contar", "incluir", "considerar", "counting", "including", "the"].includes(w)) continue;
+      if (["foram", "foi", "sao", "estao", "esta", "were", "was", "are", "is", "been", "o", "a", "os", "as", "ainda", "contar", "incluir", "considerar", "counting", "including", "the", "de", "do", "da", "dos", "das", "of"].includes(w)) continue;
       break;
     }
     return /^(un|nao-)/.test(tokens[i]!.t) && tokens[i]!.t.length > 6;
@@ -221,6 +243,7 @@ export function interpret(input: InterpretInput): Interpretation {
 
   // 4b. "ainda abertos", "open tickets" → data de fechamento vazia; "fechados", "closed" → preenchida
   const endDate = cols.find((c) => (c.type === "date" || c.type === "datetime") && c.nullCount > 0 && nameParts(c.name).some((p) => END_HINTS.some((h) => related(p, h))));
+  let periodColOverride: ColumnSchema | undefined;
   if (endDate) {
     for (const t of tokens) {
       if (consumed.has(t.index)) continue;
@@ -229,6 +252,11 @@ export function interpret(input: InterpretInput): Interpretation {
       if (!open && !closed) continue;
       // "aberto" seguido de "em" é o nome da coluna de abertura ("aberto em"), não o estado
       if (open && ["em", "at", "on"].includes(tokens[t.index + 1]?.t ?? "")) continue;
+      if (closed && periods.length) {
+        periodColOverride = endDate;
+        mark([t.index], "period", endDate.name);
+        continue;
+      }
       filters.push({ col: endDate.name, op: open ? "is_null" : "not_null" });
       mark([t.index], "filter", `${endDate.name} ${open ? "vazio" : "preenchido"}`);
       if (tokens[t.index - 1]?.t === "em") consumed.add(t.index - 1);
@@ -322,6 +350,7 @@ export function interpret(input: InterpretInput): Interpretation {
   // 7. Condições numéricas: "acima de 5 mil", "entre 100 e 500", "more than 10"
   let having: AnalysisSpec["having"];
   const filteredCols = new Set<string>();
+  let havingMoney = false;
   const numericFilters: Filter[] = [];
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i]!;
@@ -332,6 +361,7 @@ export function interpret(input: InterpretInput): Interpretation {
       if (col) {
         const scale = col.unit === "percent" && (t.percent || t.num > 1) ? 0.01 : 1;
         numericFilters.push({ col: col.name, op: "between", min: t.num * scale, max: tokens[i + 2]!.num! * scale });
+        filteredCols.add(col.name);
         mark([i - 1, i, i + 1, i + 2], "condition", `${col.name} entre ${t.num} e ${tokens[i + 2]!.num}`);
         continue;
       }
@@ -342,7 +372,7 @@ export function interpret(input: InterpretInput): Interpretation {
     const two = `${tokens[k - 1]?.t ?? ""} ${word}`;
     const op = W.gt.includes(word) || W.gt.includes(two) || word === "least" ? (word === "least" || two === "pelo menos" || word === "minimo" ? "gte" : "gt") : W.lt.includes(word) || W.lt.includes(two) ? (word === "maximo" || two === "at most" ? "lte" : "lt") : null;
     const after = `${tokens[i + 1]?.t ?? ""} ${tokens[i + 2]?.t ?? ""}`;
-    const trailing = ["ou mais", "or more", "pra cima", "or above"].includes(after) ? "gte" : ["ou menos", "or less", "or fewer", "or below"].includes(after) ? "lte" : null;
+    const trailing = ["ou mais", "or more", "pra cima", "or above", "or higher", "or greater", "ou maior", "ou acima"].includes(after) ? "gte" : ["ou menos", "or less", "or fewer", "or below", "or lower", "ou menor", "ou abaixo"].includes(after) ? "lte" : null;
     if (!op && !trailing) continue;
     const finalOp = trailing ?? op!;
     const idx = trailing ? [i, i + 1, i + 2] : [...Array(i - k + 1).keys()].map((n) => k + n);
@@ -350,7 +380,10 @@ export function interpret(input: InterpretInput): Interpretation {
     // Agrupado + verbo de resultado ("vendedores que venderam acima de 5000") → condição sobre o resultado.
     const resultVerb = tokens.slice(Math.max(0, k - 3), k).some((x) => /^(vend|fatur|sold|made|earn|tiver|tev|had|soma|arrecad|gerar|gerou|media|medio|average|avg|aov|total)/.test(x.t));
     const countNoun = tokens[i + 1] && W.rowNouns.includes(tokens[i + 1]!.t);
-    if ((groupBy || resultVerb || countNoun) && (resultVerb || countNoun)) {
+    const moneyAfter = tokens.slice(i + 1, i + 4).some((x) => W.money.includes(x.t)) && [...mention.keys()].some((n) => cols.find((c) => c.name === n)?.type === "text");
+    if ((groupBy || resultVerb || countNoun || moneyAfter) && (resultVerb || countNoun || moneyAfter)) {
+      if (moneyAfter) havingMoney = true;
+      if (moneyAfter) tokens.slice(i + 1, i + 4).forEach((x) => (W.money.includes(x.t) || ["in", "em", "de"].includes(x.t)) && consumed.add(x.index));
       having = { op: finalOp, value: t.num };
       if (countNoun) consumed.add(i + 1);
       mark(idx, "condition", `resultado ${finalOp} ${t.num}`);
@@ -465,7 +498,7 @@ export function interpret(input: InterpretInput): Interpretation {
   }
   if (!metric && iShare >= 0) {
     const measure = measureCol;
-    const valueFilter = filters.find((f) => f.op === "eq" && cols.find((c) => c.name === f.col)?.type === "text");
+    const valueFilter = filters.find((f) => f.op === "eq" && ["text", "boolean"].includes(cols.find((c) => c.name === f.col)?.type ?? ""));
     if (valueFilter && !groupBy) {
       metric = { kind: "ratio", of: measure ? { sum: measure.name } : "rows", numerator: [valueFilter] };
       filters.splice(filters.indexOf(valueFilter), 1);
@@ -486,6 +519,7 @@ export function interpret(input: InterpretInput): Interpretation {
       metric = { kind: "distinct", col: dimMention.name };
       (mention.get(dimMention.name) ?? []).forEach((i) => consumed.add(i));
       intentIdx.push(iCount);
+      if (iDistinct >= 0) intentIdx.push(iDistinct);
     }
   }
   if (!metric && iDistinct >= 0) {
@@ -505,7 +539,7 @@ export function interpret(input: InterpretInput): Interpretation {
       return { ...base, outcome: "clarify", missing: "column", confidence: 0.4, partial: { v: 1, metric: { kind: "count" }, filters } };
     }
   }
-  const vague = tokens.some((t) => ["melhor", "melhores", "pior", "piores", "best", "worst", "top"].includes(t.t)) && !measureCol?.name.length && iCount < 0;
+  const vague = tokens.some((t) => ["melhor", "melhores", "pior", "piores", "best", "worst"].includes(t.t)) && iCount < 0;
   if (!metric && vague && !tokens.some((t) => inList(t.t, W.money) || W.rowNouns.includes(t.t) || W.quantity.includes(t.t))) {
     return { ...base, outcome: "clarify", missing: "metric", confidence: 0.4, partial: { v: 1, metric: { kind: "count" }, filters } };
   }
@@ -520,7 +554,8 @@ export function interpret(input: InterpretInput): Interpretation {
     const dim = groupBy?.col ?? dimMention!.name;
     groupBy = groupBy ?? { col: dim };
     (mention.get(dim) ?? []).forEach((i) => consumed.add(i));
-    const wantsCount = iCount >= 0 || tokens.some((t) => W.rowNouns.includes(t.t) && !W.money.includes(t.t)) && !tokens.some((t) => W.money.includes(t.t) && t.t !== "vendas" && t.t !== "sales");
+    const quantityCol = tokens.some((t) => W.quantity.includes(t.t)) && measureCol?.type === "integer" ? measureCol : undefined;
+    const wantsCount = !quantityCol && (iCount >= 0 || tokens.some((t) => ["busy", "movimentado", "movimentada", "volume", "demanda", "demand"].includes(t.t)) || (iSum < 0 && !tokens.some((t) => inList(t.t, W.money))));
     metric = !wantsCount && measureCol ? { kind: "sum", col: measureCol.name } : { kind: "count" };
     limit = limit ?? 1;
     intentIdx.push(iMax >= 0 ? iMax : iMin);
@@ -529,6 +564,10 @@ export function interpret(input: InterpretInput): Interpretation {
   const moneyWord = tokens.some((t) => inList(t.t, W.money) && !consumed.has(t.index) && !(t.t === "vendas" || t.t === "sales"));
   if (!metric && iCount < 0 && measureCol && tokens.some((t) => (t.t === "vendas" || t.t === "sales" || t.t === "venda") && !consumed.has(t.index))) {
     metric = { kind: "sum", col: measureCol.name };
+  }
+  if (!metric && havingMoney) {
+    const money = moneyColumn(cols);
+    if (money) metric = { kind: "sum", col: money.name };
   }
   if (!metric && iCount >= 0 && !(iSum >= 0 && moneyWord)) {
     metric = { kind: "count" };
@@ -576,7 +615,7 @@ export function interpret(input: InterpretInput): Interpretation {
   let compare: AnalysisSpec["compare"];
   let explain: AnalysisSpec["explain"];
   const versionCompare = has(tokens, W.versions) && (has(tokens, ["anterior", "previous", "passada", "ultima", "last", "antiga", "old", "older"]) || has(tokens, W.compareWords));
-  const periodCol = pickDateColumn(cols, tokens, mention, "start");
+  const periodCol = periodColOverride ?? pickDateColumn(cols, tokens, mention, "start");
   const asksWhy = whyIdx >= 0 && (changeIdx >= 0 || has(tokens, ["diferenca", "difference", "variacao", "variation"]));
   if (whyIdx >= 0 && !asksWhy) {
     return { ...base, outcome: "refuse", reason: "causal", confidence: 0.9, ignored: [] };
@@ -585,6 +624,23 @@ export function interpret(input: InterpretInput): Interpretation {
     compare = { kind: "versions", base: "previous" };
     tokens.forEach((t) => {
       if ([...W.versions, ...W.compareWords, "anterior", "previous", "passada", "antiga", "old", "older", "com", "with", "ao", "to"].includes(t.t)) consumed.add(t.index);
+    });
+  } else if (periods.length === 1 && periodCol && tokens.some((t) => ["yoy", "mom", "qoq"].includes(t.t) || (t.t === "over" && ["year", "month", "quarter"].includes(tokens[t.index + 1]?.t ?? "")) || (t.t === "ano" && tokens[t.index + 1]?.t === "a" && tokens[t.index + 2]?.t === "ano"))) {
+    const cur = periods[0]!;
+    const yoy = tokens.some((t) => t.t === "yoy" || (t.t === "year" && tokens[t.index - 1]?.t === "over") || (t.t === "ano" && tokens[t.index + 1]?.t === "a"));
+    const shiftYear = (d: string) => `${Number(d.slice(0, 4)) - 1}${d.slice(4)}`;
+    const baseRange = yoy ? { from: shiftYear(cur.range.from), to: shiftYear(cur.range.to) } : previousPeriod(cur, lang).range;
+    compare = { kind: "periods", col: periodCol.name, base: baseRange, current: cur.range };
+    tokens.forEach((t) => {
+      if (["yoy", "mom", "qoq", "over", "year", "month", "quarter", "ano", "a"].includes(t.t) && !periods[0]!.tokens.includes(t.index)) consumed.add(t.index);
+    });
+  } else if (periods.length === 1 && periodCol && periods[0]!.unit === "year" && has(tokens, W.compareWords) && tokens.some((t) => ["last", "passado", "anterior", "previous"].includes(t.t))) {
+    // "laptop sales compared to last year": este ano contra o ano passado
+    const last = periods[0]!;
+    const y = Number(last.range.from.slice(0, 4)) + 1;
+    compare = { kind: "periods", col: periodCol.name, base: last.range, current: { from: `${y}-01-01`, to: `${y + 1}-01-01` } };
+    tokens.forEach((t) => {
+      if ([...W.compareWords, "to", "com", "ao", "with"].includes(t.t)) consumed.add(t.index);
     });
   } else if (periods.length >= 2 && periodCol) {
     const [a, b] = [periods[0]!, periods[1]!];
@@ -618,7 +674,7 @@ export function interpret(input: InterpretInput): Interpretation {
   if (!compare || compare.kind === "versions") {
     for (const p of periods) {
       if (!periodCol) break;
-      filters.push({ col: periodCol.name, op: "date_range", range: p.range });
+      filters.push({ col: periodCol.name, op: "date_range", range: p.openEnd ? { from: p.range.from } : p.range });
     }
   }
   if (periods.some((p) => p.partial)) reasons.push({ fragment: "", role: "period", detail: "partial" });
@@ -635,7 +691,7 @@ export function interpret(input: InterpretInput): Interpretation {
   // 11. Cobertura → confiança
   const ignored = tokens.filter((t) => !consumed.has(t.index) && !STOP.has(t.t) && t.t.length > 1 && t.num === undefined && !/^(de|do|da|em|no|na)$/.test(t.t));
   // Palavras que só reforçam a métrica já entendida não contam como ignoradas.
-  const soft = new Set([...W.when, "took", "takes", "take", "levou", "leva", "where", "onde", "comes", "vem", "valor", "value", "ticket", "dias", "days", "media", "average", "mes", "month", "ano", "year", "vez", "mais", "more", "total", "geral", "overall", "registrado", "registrados", "cliente", "clientes", "customer", "customers"]);
+  const soft = new Set([...W.when, "go", "went", "gone", "goes", "support", "suporte", "csat", "nps", "atender", "atendeu", "atenderam", "atendidos", "handled", "handle", "worked", "served", "rated", "rating", "avaliado", "avaliados", "took", "takes", "take", "levou", "leva", "where", "onde", "comes", "vem", "valor", "value", "ticket", "dias", "days", "media", "average", "mes", "month", "ano", "year", "vez", "mais", "more", "total", "geral", "overall", "registrado", "registrados", "cliente", "clientes", "customer", "customers"]);
   const hard = ignored.filter((t) => !soft.has(t.t) && !mention.has(colByToken(t.index)?.name ?? "__") || (metric === undefined && t));
   let confidence = 1 - 0.3 * hard.length;
   if (!metric) confidence = Math.min(confidence, 0.3);
@@ -712,7 +768,7 @@ function measureFor(cols: ColumnSchema[], tokens: Token[], mention: Map<string, 
   }
   const money = numeric.find((c) => c.unit === "BRL" || c.unit === "USD") ?? numeric.find((c) => nameParts(c.name).some((p) => MONEY_COLS.includes(p)));
   if (tokens.some((t) => W.money.includes(t.t) || W.sum.includes(t.t) || t.raw.includes("$"))) return money ?? (numeric.length === 1 ? numeric[0] : undefined);
-  if (tokens.some((t) => ["nota", "notas", "satisfacao", "score", "satisfaction", "csat", "avaliacao", "rating"].includes(t.t))) {
+  if (tokens.some((t) => ["nota", "notas", "satisfacao", "score", "satisfaction", "csat", "avaliacao", "rating", "rated", "avaliado", "avaliados", "avaliada"].includes(t.t))) {
     return numeric.find((c) => nameParts(c.name).some((p) => ["nota", "satisfacao", "score", "satisfaction", "rating", "avaliacao"].includes(p)));
   }
   if (tokens.some((t) => ["resposta", "response", "atendimento"].includes(t.t))) {

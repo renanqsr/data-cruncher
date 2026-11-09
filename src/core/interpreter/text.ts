@@ -69,7 +69,7 @@ export function parseNumberText(raw: string, lang: Lang): { value: number; perce
 /** Quebra a pergunta em tokens, juntando "5 mil", "R$ 5.000" e "10 %" num token numérico. */
 export function tokenize(question: string, lang: Lang): Token[] {
   // "aren't" → "arent" (negação vira um token só); "%" solto também é token.
-  const pieces = question.replace(/(\w)['’]t\b/gi, "$1t").match(/\d[ºª°]|%|R\$\s*[\d.,]+(\s*(mil|k|milh[oõ]es|milh[aã]o|mi|million|m)\b)?|\$\s*[\d.,]+[kKmM]?|\d[\d.,]*\s*%|\d[\d.,]*(\s*(mil|k|milh[oõ]es|milh[aã]o|million)\b)?|[\p{L}\p{N}]+(?:[-_][\p{L}\p{N}]+)*/gu) ?? [];
+  const pieces = question.replace(/(\w)['’]t\b/gi, "$1t").replace(/\bnon-/gi, "not ").replace(/\bnão-/gi, "não ").replace(/(\d)\s*([mM])\b/g, "$1$2").match(/\d[ºª°]|%|R\$\s*[\d.,]+(\s*(mil|k|milh[oõ]es|milh[aã]o|mi|million|m)\b)?|\$\s*[\d.,]+[kKmM]?|\d[\d.,]*\s*%|\d[\d.,]*(\s*(mil|k|milh[oõ]es|milh[aã]o|million)\b|[kKmM]\b)?|[\p{L}\p{N}]+(?:[-_][\p{L}\p{N}]+)*/gu) ?? [];
   return pieces.map((raw, index) => {
     const t = norm(raw);
     const token: Token = { t, stem: stem(t), raw, index };

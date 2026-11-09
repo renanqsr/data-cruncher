@@ -10,6 +10,8 @@ export interface Period {
   unit: "day" | "week" | "month" | "quarter" | "semester" | "year";
   /** O período ainda não acabou (dados podem estar incompletos). */
   partial?: boolean;
+  /** "desde junho" / "since June": só o início vale. */
+  openEnd?: boolean;
 }
 
 const MONTHS: Record<string, number> = {
@@ -156,6 +158,23 @@ export function findPeriods(tokens: Token[], lang: Lang, today: string, dataMax?
     if ((w === "hoje" || w === "today") && t(i - 1) !== "ate" && t(i - 1) !== "until") {
       push({ range: { from: today, to: addDays(today, 1) }, label: lang === "pt" ? "hoje" : "today", tokens: [i], unit: "day", partial: true });
     }
+  }
+  // "desde junho", "since June", "a partir de março": vale do início do período em diante.
+  for (const p of out) {
+    const first = p.tokens[0]!;
+    const prev = t(first - 1);
+    const prev2 = `${t(first - 3)} ${t(first - 2)} ${t(first - 1)}`;
+    if (["desde", "since", "after", "apos"].includes(prev) || prev2.endsWith("a partir de") || `${t(first - 2)} ${prev}` === "starting from") {
+      p.openEnd = true;
+      p.tokens.unshift(first - 1);
+      if (prev2.endsWith("a partir de")) p.tokens.unshift(first - 3, first - 2);
+    }
+  }
+  // "YTD", "year to date", "acumulado do ano", "no ano até agora"
+  const ytd = tokens.findIndex((tk, i) => tk.t === "ytd" || (tk.t === "year" && t(i + 1) === "to" && t(i + 2) === "date") || (tk.t === "acumulado" && /^(do|no)$/.test(t(i + 1)) && t(i + 2) === "ano"));
+  if (ytd >= 0 && !used.has(ytd)) {
+    const span = tokens[ytd]!.t === "ytd" ? [ytd] : [ytd, ytd + 1, ytd + 2];
+    out.push({ range: { from: iso(ty, 1), to: addDays(today, 1) }, label: lang === "pt" ? "ano até hoje" : "year to date", tokens: span, unit: "year", partial: true });
   }
   return out.sort((a, b) => a.tokens[0]! - b.tokens[0]!);
 }
