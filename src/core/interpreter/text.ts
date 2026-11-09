@@ -28,11 +28,16 @@ const NUMBER_WORDS: Record<string, number> = {
 export function stem(word: string): string {
   let w = word;
   if (w.length <= 3) return w;
+  let plural = false;
   for (const [suf, rep] of [["oes", "ao"], ["aes", "ao"], ["ais", "al"], ["eis", "el"], ["ies", "y"], ["ns", "m"]] as const) {
-    if (w.endsWith(suf) && w.length > suf.length + 2) return w.slice(0, -suf.length) + rep;
+    if (w.endsWith(suf) && w.length > suf.length + 2) {
+      w = w.slice(0, -suf.length) + rep;
+      plural = true;
+      break;
+    }
   }
-  if (w.endsWith("res") && w.length > 5) w = w.slice(0, -2);
-  else if (w.endsWith("s") && !w.endsWith("ss") && w.length > 3) w = w.slice(0, -1);
+  if (!plural && w.endsWith("res") && w.length > 5) w = w.slice(0, -2);
+  else if (!plural && w.endsWith("s") && !w.endsWith("ss") && w.length > 3) w = w.slice(0, -1);
   // gênero: cancelado/cancelada → cancelad
   if (/[ao]$/.test(w) && w.length > 4) w = w.slice(0, -1);
   return w;
@@ -63,7 +68,8 @@ export function parseNumberText(raw: string, lang: Lang): { value: number; perce
 
 /** Quebra a pergunta em tokens, juntando "5 mil", "R$ 5.000" e "10 %" num token numérico. */
 export function tokenize(question: string, lang: Lang): Token[] {
-  const pieces = question.match(/R\$\s*[\d.,]+(\s*(mil|k|milh[oõ]es|milh[aã]o|mi|million|m)\b)?|\$\s*[\d.,]+[kKmM]?|\d[\d.,]*\s*%|\d[\d.,]*(\s*(mil|k|milh[oõ]es|milh[aã]o|million)\b)?|[\p{L}\p{N}]+(?:[-_][\p{L}\p{N}]+)*/gu) ?? [];
+  // "aren't" → "arent" (negação vira um token só); "%" solto também é token.
+  const pieces = question.replace(/(\w)['’]t\b/gi, "$1t").match(/\d[ºª°]|%|R\$\s*[\d.,]+(\s*(mil|k|milh[oõ]es|milh[aã]o|mi|million|m)\b)?|\$\s*[\d.,]+[kKmM]?|\d[\d.,]*\s*%|\d[\d.,]*(\s*(mil|k|milh[oõ]es|milh[aã]o|million)\b)?|[\p{L}\p{N}]+(?:[-_][\p{L}\p{N}]+)*/gu) ?? [];
   return pieces.map((raw, index) => {
     const t = norm(raw);
     const token: Token = { t, stem: stem(t), raw, index };
@@ -97,6 +103,12 @@ export function nearlyEqual(a: string, b: string): boolean {
       continue;
     }
     if (++edits > 1) return false;
+    // letras trocadas de lugar ("faturamneto") contam como um erro só
+    if (a[i] === b[j + 1] && a[i + 1] === b[j]) {
+      i += 2;
+      j += 2;
+      continue;
+    }
     if (a.length > b.length) i++;
     else if (b.length > a.length) j++;
     else {

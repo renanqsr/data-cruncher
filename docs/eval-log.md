@@ -29,3 +29,4 @@ Escolhas de interpretação declaradas pelo autor (sem revelar perguntas):
 | # | Data | Conjunto | Acerto pt | Acerto en | Errado com confiança | Observação |
 |---|---|---|---|---|---|---|
 | 1 | 09/11/2026 | H1 | 80,0% (36/45) | 54,3% (19/35) | 21,3% (17/80) | Primeira versão das regras; dev em 100% (62). Fraco em inglês, filtros, tendência, "por que mudou?" e esclarecimentos. Próximo passo: ampliar o dev (sem olhar o H1) e abster-se quando métrica/coluna forem adivinhadas. |
+| 2 | 09/11/2026 | H1 | 88,9% (40/45) | 65,7% (23/35) | 10,0% (8/80) | Regras ampliadas usando só o dev (100%) e o dev2 (98,9%, 90 perguntas de outro autor). pt atingiu a meta; en e "errado com confiança" ainda não. Próximo: dev3 focado em inglês (outro autor) antes da 3ª e última medição. |

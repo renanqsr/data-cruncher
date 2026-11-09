@@ -65,9 +65,9 @@ export function findPeriods(tokens: Token[], lang: Lang, today: string, dataMax?
     const w = t(i);
 
     // Trimestre: "Q3 2025", "T2", "3º trimestre", "terceiro trimestre de 2025", "second quarter"
-    const qNum = /^[qt]([1-4])$/.exec(w)?.[1] ?? (/^([1-4])(o|º|°)?$/.test(w) && /trimestre|quarter/.test(t(i + 1)) ? w[0] : undefined);
+    const qNum = /^[qt]([1-4])$/.exec(w)?.[1] ?? (/^([1-4])(o|º|°)?$/.test(w) && /^(trimestre|quarter|tri)$/.test(t(i + 1)) ? w[0] : undefined);
     const ordinal: Record<string, number> = { primeiro: 1, segundo: 2, terceiro: 3, quarto: 4, first: 1, second: 2, third: 3, fourth: 4 };
-    const qWord = ordinal[w] && /trimestre|quarter/.test(t(i + 1)) ? ordinal[w] : undefined;
+    const qWord = ordinal[w] && /^(trimestre|quarter|tri)$/.test(t(i + 1)) ? ordinal[w] : undefined;
     if (qNum || qWord) {
       const q = Number(qNum ?? qWord);
       const idx = qNum && /^[qt]/.test(w) ? [i] : [i, i + 1];
@@ -102,10 +102,18 @@ export function findPeriods(tokens: Token[], lang: Lang, today: string, dataMax?
     if (m) {
       let j = i + 1;
       if (t(j) === "de" || t(j) === "of") j++;
-      const y = year(j);
+      let y = year(j);
       const prev = t(i - 1);
       if (AMBIGUOUS_ABBR.has(w) && !y && !["em", "de", "in", "of", "since", "desde", "until", "ate"].includes(prev)) continue;
       const idx = y ? (j === i + 2 ? [i, i + 1, j] : [i, j]) : [i];
+      // "outubro desse ano", "outubro do ano passado", "October last year"
+      if (!y) {
+        const rel = relativeYearAt(tokens, i + 1, ty);
+        if (rel) {
+          y = rel.year;
+          idx.push(...rel.idx);
+        }
+      }
       // Sem ano: o mês mais recente que não passa da última data dos dados.
       const yy = y ?? (m <= rm ? ry : ry - 1);
       const r = monthRange(yy, m);
@@ -125,7 +133,7 @@ export function findPeriods(tokens: Token[], lang: Lang, today: string, dataMax?
     const unitOf = (s: string) =>
       /^(mes|meses|month|months)$/.test(s) ? "month" : /^(ano|anos|year|years)$/.test(s) ? "year" : /^(semana|semanas|week|weeks)$/.test(s) ? "week" : /^(dia|dias|day|days)$/.test(s) ? "day" : /^(trimestre|trimestres|quarter|quarters)$/.test(s) ? "quarter" : null;
     const lastWords = ["ultimo", "ultimos", "ultima", "ultimas", "last", "past", "passado", "passada", "anterior", "previous"];
-    const thisWords = ["este", "esta", "neste", "nesta", "this", "current", "atual"];
+    const thisWords = ["este", "esta", "neste", "nesta", "esse", "essa", "nesse", "nessa", "desse", "dessa", "deste", "desta", "this", "current", "atual"];
 
     // "últimos N meses" / "last 3 months" / "past 7 days"
     if (lastWords.includes(w) && tokens[i + 1]?.num && unitOf(t(i + 2))) {
@@ -150,6 +158,20 @@ export function findPeriods(tokens: Token[], lang: Lang, today: string, dataMax?
     }
   }
   return out.sort((a, b) => a.tokens[0]! - b.tokens[0]!);
+}
+
+/** "desse ano" / "do ano passado" / "this year" / "last year" logo depois de um mês. */
+function relativeYearAt(tokens: Token[], start: number, todayYear: number): { year: number; idx: number[] } | null {
+  const t = (i: number) => tokens[i]?.t ?? "";
+  let i = start;
+  const idx: number[] = [];
+  if (["do", "de", "of"].includes(t(i))) idx.push(i++);
+  const thisW = ["este", "esta", "esse", "essa", "desse", "dessa", "deste", "desta", "neste", "nesse", "this"];
+  const lastW = ["passado", "anterior", "last", "previous", "past"];
+  if (thisW.includes(t(i)) && /^(ano|year)$/.test(t(i + 1))) return { year: todayYear, idx: [...idx, i, i + 1] };
+  if (/^(ano|year)$/.test(t(i)) && lastW.includes(t(i + 1))) return { year: todayYear - 1, idx: [...idx, i, i + 1] };
+  if (lastW.includes(t(i)) && /^(ano|year)$/.test(t(i + 1))) return { year: todayYear - 1, idx: [...idx, i, i + 1] };
+  return null;
 }
 
 function relative(unit: Period["unit"], offset: number, tokens: number[], lang: Lang, today: string, count?: number): Period {
