@@ -73,10 +73,14 @@ export interface HBar {
 export function horizontalBars(items: BarItem[], opts: { width: number; labelWidth: number; valueWidth: number; row?: number }) {
   const row = opts.row ?? 30;
   const barH = Math.min(BAR_MAX, row - 12);
-  const plotX = opts.labelWidth + 8;
-  const plotW = Math.max(40, opts.width - plotX - opts.valueWidth);
   const min = Math.min(0, ...items.map((i) => i.value));
   const max = Math.max(0, ...items.map((i) => i.value));
+  // O valor fica na ponta da barra: reserva espaço do lado esquerdo quando há negativos e do
+  // direito quando há positivos, para o texto nunca cair em cima do rótulo da categoria.
+  const leftPad = min < 0 ? opts.valueWidth : 0;
+  const rightPad = max > 0 || min === 0 ? opts.valueWidth : 0;
+  const plotX = opts.labelWidth + 8 + leftPad;
+  const plotW = Math.max(40, opts.width - plotX - rightPad);
   const span = max - min || 1;
   const zero = plotX + ((0 - min) / span) * plotW;
   const bars: HBar[] = items.map((item, index) => {

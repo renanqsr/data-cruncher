@@ -7,12 +7,12 @@ export function cx(...parts: Array<string | false | null | undefined>) {
 }
 
 const buttonBase =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-5 py-2.5 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm py-2.5 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
 const variants = {
-  primary: "bg-accent text-on-accent hover:bg-accent-strong",
-  secondary: "border border-ink text-ink hover:bg-surface",
+  primary: "px-5 bg-accent text-on-accent hover:bg-accent-strong",
+  secondary: "px-5 border border-ink text-ink hover:bg-surface",
   quiet: "px-0 text-ink underline underline-offset-4 hover:text-accent",
-  danger: "bg-danger text-on-accent hover:opacity-90",
+  danger: "px-5 bg-danger text-on-accent hover:opacity-90",
 } as const;
 
 type Variant = keyof typeof variants;

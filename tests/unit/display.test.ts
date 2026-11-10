@@ -57,6 +57,15 @@ describe("geometria dos gráficos", () => {
     expect(geo.hasNegative).toBe(true);
     expect(geo.bars[0]!.sign).toBe(-1);
     expect(geo.bars[0]!.valueAnchor).toBe("end");
+    // Só negativos: o texto do valor nunca invade a coluna de rótulos.
+    const neg = horizontalBars(
+      [
+        { label: "Informática", value: -16725 },
+        { label: "Móveis", value: -2913 },
+      ],
+      { width: 600, labelWidth: 120, valueWidth: 90 },
+    );
+    for (const b of neg.bars) expect(b.valueX - 90).toBeGreaterThanOrEqual(120);
     const cols = timeColumns(Array.from({ length: 3 }, (_, i) => ({ label: String(i), value: i * 10 })), { width: 900, height: 240 });
     for (const c of cols.columns) expect(c.hit.w).toBeGreaterThan(0);
     expect(barPath(0, 0, 0, 10, "right")).toBe("");

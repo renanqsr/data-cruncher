@@ -35,7 +35,7 @@ function ConfirmDelete({ label, onConfirm }: { label: string; onConfirm: () => P
   const { run, busy, message } = useAction();
   if (!asking) {
     return (
-      <Button variant="quiet" className="text-danger" onClick={() => setAsking(true)}>
+      <Button variant="quiet" className="self-start text-danger" onClick={() => setAsking(true)}>
         {label}
       </Button>
     );
