@@ -16,6 +16,9 @@
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
+  --color-chart-1: var(--chart-1);
+  --color-chart-up: var(--chart-up);
+  --color-chart-down: var(--chart-down);
   --color-danger-soft: var(--danger-soft);
   --color-ok: var(--ok);
 

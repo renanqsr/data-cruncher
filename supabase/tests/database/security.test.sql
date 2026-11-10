@@ -1,7 +1,7 @@
 -- Testes de segurança do banco: npm run db:test
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(34);
+select plan(37);
 
 -- Usuários de teste: Ana (conta), Bruno (conta) e uma sessão anônima (demo).
 insert into auth.users (id, instance_id, aud, role, email, raw_user_meta_data, is_anonymous, created_at, updated_at)
@@ -11,8 +11,8 @@ values
   ('33333333-3333-3333-3333-333333333333', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', null, '{}', true, now(), now());
 
 -- 1–4: o cadastro cria workspace, membro e perfil
-select is((select count(*)::int from public.workspaces), 3, 'cada usuário ganha um workspace');
-select is((select count(*)::int from public.workspace_members), 3, 'cada usuário vira membro do próprio workspace');
+select is((select count(*)::int from public.workspaces where owner_id in ('11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', '33333333-3333-3333-3333-333333333333')), 3, 'cada usuário ganha um workspace');
+select is((select count(*)::int from public.workspace_members where user_id in ('11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', '33333333-3333-3333-3333-333333333333')), 3, 'cada usuário vira membro do próprio workspace');
 select is((select locale from public.profiles where user_id = '22222222-2222-2222-2222-222222222222'), 'en', 'idioma do cadastro vai para o perfil');
 select ok((select is_demo from public.workspaces where owner_id = '33333333-3333-3333-3333-333333333333'), 'sessão anônima vira workspace de demonstração');
 
@@ -49,7 +49,7 @@ select throws_ok(
 
 -- Reserva de versão: validações
 select pg_temp.logout();
-create temp table ids as select id as dataset_id from public.datasets limit 1;
+create temp table ids as select d.id as dataset_id from public.datasets d join public.workspaces w on w.id = d.workspace_id where w.owner_id = '11111111-1111-1111-1111-111111111111' limit 1;
 grant select on ids to authenticated;
 select pg_temp.login('11111111-1111-1111-1111-111111111111');
 select throws_ok(
@@ -110,7 +110,7 @@ select lives_ok($$ select public.delete_version((select id from public.dataset_v
 select pg_temp.logout();
 select ok((select original_path is null and schema -> 'columns' -> 0 -> 'topValues' is null from public.dataset_versions where original_filename = 'vendas.csv'),
   'versão apagada perde caminhos e valores frequentes');
-select is((select count(*)::int from public.storage_deletions where done_at is null), 2, 'os dois arquivos entram na fila de exclusão');
+select is((select count(*)::int from public.storage_deletions d join public.workspaces w on w.id = d.workspace_id where d.done_at is null and w.owner_id = '11111111-1111-1111-1111-111111111111'), 2, 'os dois arquivos entram na fila de exclusão');
 
 -- Link público
 select is(public.get_shared_report('nao-e-um-token'), null, 'token inválido não devolve nada');
@@ -118,6 +118,17 @@ select pg_temp.logout();
 set local role anon;
 select throws_ok($$ select public.create_dataset('x') $$, '42501', null, 'anon não executa RPCs de conta');
 select lives_ok($$ select public.get_shared_report(repeat('a', 64)) $$, 'anon pode consultar relatório compartilhado');
+reset role;
+
+-- Senha: só a própria pessoa descobre se tem senha (contas da demo/OAuth não têm)
+update auth.users set encrypted_password = crypt('senha-forte-123', gen_salt('bf')) where id = '22222222-2222-2222-2222-222222222222';
+select pg_temp.login('22222222-2222-2222-2222-222222222222');
+select ok(public.has_password(), 'com senha: has_password é verdadeiro');
+select pg_temp.login('33333333-3333-3333-3333-333333333333');
+select ok(not public.has_password(), 'demo sem senha: has_password é falso');
+select pg_temp.logout();
+set local role anon;
+select throws_ok($$ select public.has_password() $$, '42501', null, 'anon não consulta has_password');
 reset role;
 
 -- Excluir a conta remove tudo

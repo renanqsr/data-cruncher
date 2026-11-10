@@ -17,6 +17,10 @@
   --danger-soft: #fdecec;
   --ok: #2f6b3a;
   --focus: #1e4e79;
+  /* Gráficos (validados: faixa de luminosidade, croma, daltonismo e contraste sobre --bg). */
+  --chart-1: #2a6cb3;
+  --chart-up: #2a6cb3;
+  --chart-down: #c2541c;
   color-scheme: light;
 }
 
@@ -37,5 +41,8 @@
   --danger-soft: #3a1c1a;
   --ok: #8fd19e;
   --focus: #8dbbe6;
+  --chart-1: #4f93dc;
+  --chart-up: #4f93dc;
+  --chart-down: #dd7038;
   color-scheme: dark;
 }

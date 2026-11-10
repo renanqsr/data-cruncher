@@ -12,6 +12,12 @@ export function LanguageSwitch({ current }: { current: string }) {
 
   function change() {
     document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=31536000; samesite=lax`;
+    // ?lang= na URL tem prioridade sobre o cookie: sai da URL para a escolha valer.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.delete("lang");
+      router.replace(url.pathname + url.search);
+    }
     router.refresh();
   }
 

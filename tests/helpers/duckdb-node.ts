@@ -67,7 +67,7 @@ async function create(): Promise<DuckRunner> {
         // arquivo já removido: nada a fazer
       }
       // No Node, COPY TO grava de verdade na pasta atual: apaga o Parquet temporário da leitura.
-      if (/^norm_[0-9a-f]{8}.parquet$/.test(name)) rmSync(name, { force: true });
+      if (/^norm_[0-9a-f]{8}\.parquet$/.test(name)) rmSync(name, { force: true });
     },
   };
 }
