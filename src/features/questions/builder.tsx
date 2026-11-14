@@ -404,7 +404,7 @@ export function Builder({
             </div>
           </div>
         ) : null}
-        {d.compare && (d.metric === "sum" || d.metric === "count") ? (
+        {d.compare && (d.metric === "sum" || d.metric === "count" || d.metric === "avg") ? (
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={d.explain} onChange={(e) => set({ explain: e.target.checked })} className="size-4" />
             <span>{t("explain")}</span>

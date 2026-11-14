@@ -3,7 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
+import { rpc } from "@/data/rpc";
 import { getBrowserSupabase } from "@/data/supabase/browser";
+import { TERMS_VERSION } from "@/lib/legal";
 import { Button, Field, Notice, TextLink } from "@/ui/primitives";
 import { authErrorKey, type AuthErrorKey } from "./errors";
 import { Turnstile, useCaptcha } from "./turnstile";
@@ -310,6 +312,8 @@ export function DemoButton() {
     setBusy(false);
     captcha.consume();
     if (authError) return error.setFrom(authError);
+    // A demo também aceita os termos (aviso ao lado do botão); falha aqui não bloqueia a entrada.
+    await rpc("accept_terms", { p_version: TERMS_VERSION }).catch((e: unknown) => console.error("accept_terms", e));
     router.replace("/app?demo=1");
     router.refresh();
   }
@@ -321,7 +325,9 @@ export function DemoButton() {
       <Button variant="secondary" onClick={start} disabled={busy}>
         {t("tryDemo")}
       </Button>
-      <p className="text-sm text-muted">{t("demoHint")}</p>
+      <p className="text-sm text-muted">
+        {t("demoHint")} {t.rich("demoTerms", { terms: (chunks) => <TextLink href="/terms">{chunks}</TextLink> })}
+      </p>
     </div>
   );
 }

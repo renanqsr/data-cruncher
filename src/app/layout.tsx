@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 import { headers } from "next/headers";
+import { Analytics } from "@/features/site/analytics";
 import { fontVariables } from "@/ui/fonts";
 import "./globals.css";
 
@@ -24,6 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="bg-bg text-ink">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange nonce={nonce}>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

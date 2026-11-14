@@ -127,8 +127,34 @@ describe("motor: comparações e 'Por que mudou?'", () => {
     expect(sum).toBeCloseTo(-4.5, 10); // contribuições somam exatamente a variação
   });
 
-  it("decomposição de média é recusada na v1 (vai para o roadmap)", async () => {
-    const r = await run({ v: 1, metric: { kind: "avg", col: "valor" }, compare: { kind: "periods", col: "data", base: AUG, current: SEP }, explain: { dimensions: [] } });
+  it("decomposição de média (mix × taxa): contribuições somam a variação da média", async () => {
+    // Agosto: 4 pedidos, média 95. Setembro: 6 pedidos, média 62,583… → variação −32,4166…
+    // Sul: 50/6 − 150/4 − (2/6 − 2/4)·95 = −13,333…; taxa = (2/4)·(25 − 75) = −25; peso = +11,666…
+    const r = await run({ v: 1, metric: { kind: "avg", col: "valor" }, compare: { kind: "periods", col: "data", base: AUG, current: SEP }, explain: { dimensions: ["regiao"] } });
+    expect(r.kind).toBe("decomposition");
+    if (r.kind !== "decomposition") return;
+    expect(r.method).toBe("mix_rate");
+    expect(Number(r.total.base)).toBeCloseTo(95, 8);
+    expect(Number(r.total.current)).toBeCloseTo(62.5833333333, 8);
+    const items = r.dims[0]!.items;
+    const sul = items.find((i) => i.key === "Sul")!;
+    expect(items[0]!.key).toBe("Sul");
+    expect(Number(sul.abs)).toBeCloseTo(-13.3333333333, 8);
+    expect(Number(sul.rate)).toBeCloseTo(-25, 8);
+    expect(Number(sul.mix)).toBeCloseTo(11.6666666667, 8);
+    expect(Number(sul.base)).toBeCloseTo(75, 8);
+    expect(Number(items.find((i) => i.key === "Nordeste")!.abs)).toBeCloseTo(-11.5833333333, 8);
+    const sum = items.reduce((acc, it) => acc + Number(it.abs), 0);
+    expect(sum).toBeCloseTo(Number(r.total.abs), 8);
+  });
+
+  it("decomposição de proporção ainda é recusada (roadmap)", async () => {
+    const r = await run({
+      v: 1,
+      metric: { kind: "ratio", of: "rows", numerator: [{ col: "status", op: "eq", value: "cancelado" }] },
+      compare: { kind: "periods", col: "data", base: AUG, current: SEP },
+      explain: { dimensions: [] },
+    });
     expect(r).toMatchObject({ kind: "failure", code: "invalid_spec" });
   });
 

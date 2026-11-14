@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const T = {
   auth: {
+    demoTerms: ["Ao continuar, você aceita os <terms>Termos de uso</terms>.", "By continuing, you accept the <terms>Terms of use</terms>."],
     convertTitle: ["Manter seus dados", "Keep your data"],
     convertBody: ["Informe seu e-mail: enviamos um link de confirmação. Ao confirmar, a demonstração vira sua conta, com tudo o que você já fez.", "Enter your email: we'll send a confirmation link. Once confirmed, the demo becomes your account, with everything you've done."],
     convertSubmit: ["Enviar link de confirmação", "Send confirmation link"],
@@ -317,6 +318,9 @@ const T = {
     presence_gone: ["sumiu", "gone"],
     byDimension: ["Por {col}", "By {col}"],
     concentration: ["{key} responde por {share} da variação.", "{key} accounts for {share} of the change."],
+    mixRateNote: ["Para médias, cada grupo contribui de dois jeitos: a média dentro do grupo mudou (efeito da média) e o grupo passou a pesar mais ou menos no total (efeito do peso). As contribuições somam exatamente a variação.", "For averages, each group contributes in two ways: its own average changed (average effect) and it became a larger or smaller part of the total (weight effect). The contributions add up exactly to the change."],
+    rateEffect: ["efeito da média: {value}", "average effect: {value}"],
+    mixEffect: ["efeito do peso: {value}", "weight effect: {value}"],
     failure_too_many_groups: ["São {detail} grupos, demais para mostrar. Escolha quantos mostrar ou separe por outra coluna.", "There are {detail} groups, too many to show. Choose how many to show or split by another column."],
     failure_invalid_spec: ["Essa combinação não pode ser calculada com estas colunas. Use \"Ajustar\" para trocar a coluna ou a condição.", "This combination can't be calculated with these columns. Use \"Adjust\" to change the column or condition."],
     failure_engine_error: ["O motor de cálculo falhou nesta análise. Tente \"Ajustar\" e calcular de novo.", "The calculation engine failed on this analysis. Try \"Adjust\" and calculate again."],
@@ -480,6 +484,21 @@ const T = {
     exampleChip2: ["data_pedido: set/2026", "order_date: Sep 2026"],
     exampleChip3: ["por regiao", "by region"],
     exampleCaption: ["Cada evidência traz o arquivo, a versão e a consulta usada.", "Every piece of evidence carries the file, the version and the query used."],
+  },
+  admin: {
+    title: ["Painel", "Dashboard"],
+    back: ["Voltar ao app", "Back to the app"],
+    accounts: ["Contas", "Accounts"],
+    demos: ["Demonstrações ativas", "Active demos"],
+    questions: ["Perguntas", "Questions"],
+    analyses: ["Análises", "Analyses"],
+    reports: ["Relatórios", "Reports"],
+    shared: ["{n} com link", "{n} with link"],
+    storage: ["Armazenamento", "Storage"],
+    pendingDeletions: ["Exclusões pendentes no Storage", "Pending storage deletions"],
+    unrecognized: ["Perguntas não entendidas ({n})", "Unrecognized questions ({n})"],
+    recentQuestions: ["Perguntas recentes", "Recent questions"],
+    spaceByAccount: ["Espaço por conta (maiores)", "Storage by account (largest)"],
   },
 };
 

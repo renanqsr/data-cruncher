@@ -190,6 +190,7 @@ export function ResultView({ result, analysis, schema, printable = false }: { re
               <p className="text-sm text-muted">{formatSigned(total.abs, kind, locale)}</p>
             </div>
           </div>
+          {result.method === "mix_rate" ? <p className="max-w-[62ch] text-[15px] text-muted">{t("mixRateNote")}</p> : null}
           {result.dims.map((dim) => {
             const column = schema.columns.find((c) => c.name === dim.col);
             const items = dim.items.slice(0, 8);
@@ -207,7 +208,7 @@ export function ResultView({ result, analysis, schema, printable = false }: { re
                     label: formatKey(it.key, column, undefined, locale),
                     value: num(it.abs),
                     display: formatSigned(it.abs, kind, locale),
-                    details: [`${t("base")}: ${fv(it.base)}`, `${t("current")}: ${fv(it.current)}`, ...(it.share !== null ? [t("shareOfChange", { share: fv(it.share, "percent") })] : [])],
+                    details: [`${t("base")}: ${fv(it.base)}`, `${t("current")}: ${fv(it.current)}`, ...(it.share !== null ? [t("shareOfChange", { share: fv(it.share, "percent") })] : []), ...(it.rate != null ? [t("rateEffect", { value: formatSigned(it.rate, kind, locale) }), t("mixEffect", { value: formatSigned(it.mix ?? null, kind, locale) })] : [])],
                   }))}
                 />
               </section>

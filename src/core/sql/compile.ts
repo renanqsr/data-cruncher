@@ -215,11 +215,16 @@ export function compile(spec: AnalysisSpec, schema: DatasetSchema, target: Compi
     const cur = basicSelect(ctx, spec, target.current, curExtra);
 
     if (spec.explain) {
-      if (spec.metric.kind !== "count" && spec.metric.kind !== "sum") throw new CompileError("unsupported", "decomposição só para soma e contagem na v1");
+      if (spec.metric.kind !== "count" && spec.metric.kind !== "sum" && spec.metric.kind !== "avg") {
+        throw new CompileError("unsupported", "decomposição só para soma, contagem e média na v1");
+      }
       const dims = spec.explain.dimensions.length ? spec.explain.dimensions : autoDimensions(schema, spec);
       if (!dims.length) throw new CompileError("unsupported", "sem dimensões para explicar");
-      const m = metricSql(ctx, spec.metric);
       const conds = spec.filters.map((f) => filterSql(ctx, f));
+      if (spec.metric.kind === "avg") {
+        return { sql: avgDecompositionSql(ctx, spec.metric.col, dims, conds, { baseTable, baseExtra, curTable: target.current, curExtra }), params: ctx.params, shape: "decomposition" };
+      }
+      const m = metricSql(ctx, spec.metric);
       const per = dims.map((d) => {
         const col = q(ctx.col(d).name);
         const side = (table: string, extra: string[]) =>
@@ -272,6 +277,54 @@ export function compile(spec: AnalysisSpec, schema: DatasetSchema, target: Compi
            ${out("(SELECT sum(value) FROM f)")} AS total
     FROM f ${orderAndLimit(spec, "f.value", "f.key")} ${limit}`;
   return { sql, params: ctx.params, shape: "table" };
+}
+
+/**
+ * "Por que mudou?" para MÉDIA (mix × taxa), identidade exata. Com s = soma e n = quantidade de
+ * valores de cada grupo, N = total de valores de cada lado e A0 = média geral anterior:
+ *   contribuição do grupo = s1/N1 − s0/N0 − (n1/N1 − n0/N0) · A0
+ * A soma das contribuições é exatamente a variação da média geral (Σ n/N = 1 dos dois lados).
+ * Ela se divide em efeito de média dentro do grupo, (n0/N0)·(s1/n1 − s0/n0) quando o grupo existe
+ * nos dois lados, e efeito de peso (mix), o restante.
+ */
+function avgDecompositionSql(
+  ctx: Ctx,
+  metricCol: string,
+  dims: string[],
+  conds: string[],
+  sides: { baseTable: string; baseExtra: string[]; curTable: string; curExtra: string[] },
+): string {
+  const c = ctx.col(metricCol);
+  if (!NUMERIC.has(c.type)) throw new CompileError("type_mismatch", `${c.name} não é número`);
+  const mc = q(c.name);
+  const num = `CAST(${mc} AS DECIMAL(38, 10))`;
+  const dec = (x: string) => `CAST(${x} AS DECIMAL(38, 10))`;
+  const total = (table: string, extra: string[]) => `SELECT sum(${num}) AS s, count(${mc}) AS n FROM ${q(table)} WHERE ${where([...conds, ...extra])}`;
+  const per = dims.map((d) => {
+    const col = q(ctx.col(d).name);
+    const side = (table: string, extra: string[]) =>
+      `SELECT CAST(${col} AS VARCHAR) AS key, sum(${num}) AS s, count(${mc}) AS n FROM ${q(table)} WHERE ${where([...conds, ...extra])} GROUP BY 1`;
+    return `SELECT ${ctx.p(d)} AS dim, coalesce(c.key, b.key) AS key, coalesce(b.s, 0) AS s0, coalesce(b.n, 0) AS n0, coalesce(c.s, 0) AS s1, coalesce(c.n, 0) AS n1
+      FROM (${side(sides.baseTable, sides.baseExtra)}) b FULL OUTER JOIN (${side(sides.curTable, sides.curExtra)}) c ON b.key IS NOT DISTINCT FROM c.key`;
+  });
+  const a0 = `(t0.s / nullif(${dec("t0.n")}, 0))`;
+  const a1 = `(t1.s / nullif(${dec("t1.n")}, 0))`;
+  return `WITH t0 AS (${total(sides.baseTable, sides.baseExtra)}), t1 AS (${total(sides.curTable, sides.curExtra)}),
+    parts AS (${per.join(" UNION ALL ")}),
+    k AS (
+      SELECT parts.*,
+        s1 / nullif(${dec("t1.n")}, 0) - s0 / nullif(${dec("t0.n")}, 0) - (${dec("n1")} / nullif(${dec("t1.n")}, 0) - ${dec("n0")} / nullif(${dec("t0.n")}, 0)) * ${a0} AS contrib,
+        CASE WHEN n0 > 0 AND n1 > 0 THEN ${dec("n0")} / nullif(${dec("t0.n")}, 0) * (s1 / ${dec("n1")} - s0 / ${dec("n0")}) ELSE 0 END AS rate_effect,
+        ${a1} - ${a0} AS delta
+      FROM parts, t0, t1)
+    SELECT 'total' AS row_type, NULL AS dim, NULL AS key, ${out(`round(${a0}, ${SCALE})`)} AS base, ${out(`round(${a1}, ${SCALE})`)} AS current,
+           ${out(`round(${a1} - ${a0}, ${SCALE})`)} AS abs, NULL AS share, NULL AS rate, NULL AS mix
+    FROM t0, t1
+    UNION ALL
+    SELECT 'item', dim, key, ${out(`round(CASE WHEN n0 > 0 THEN s0 / ${dec("n0")} END, ${SCALE})`)}, ${out(`round(CASE WHEN n1 > 0 THEN s1 / ${dec("n1")} END, ${SCALE})`)},
+           ${out(`round(contrib, ${SCALE})`)}, ${out(`round(contrib / nullif(delta, 0), ${SCALE})`)},
+           ${out(`round(rate_effect, ${SCALE})`)}, ${out(`round(contrib - rate_effect, ${SCALE})`)}
+    FROM k`;
 }
 
 /** Dimensões automáticas para "Por que mudou?": texto/booleano com poucos valores, sem a coluna de data da comparação. */

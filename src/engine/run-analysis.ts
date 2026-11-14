@@ -18,8 +18,10 @@ export type AnalysisResult =
     }
   | {
       kind: "decomposition";
+      /** Ausente = aditiva (soma/contagem). "mix_rate" = média: cada item traz efeito de média (rate) e de peso (mix). */
+      method?: "mix_rate";
       total: { base: Num; current: Num; abs: Num };
-      dims: Array<{ col: string; concentration: number; items: Array<{ key: string | null; base: Num; current: Num; abs: Num; share: Num }> }>;
+      dims: Array<{ col: string; concentration: number; items: Array<{ key: string | null; base: Num; current: Num; abs: Num; share: Num; rate?: Num; mix?: Num }> }>;
     }
   | { kind: "failure"; code: "too_many_groups" | "invalid_spec" | "engine_error"; detail?: string };
 
@@ -96,10 +98,14 @@ export async function runAnalysis(runner: DuckRunner, spec: AnalysisSpec, schema
     }
     case "decomposition": {
       const totalRow = rows.find((r) => r.row_type === "total") ?? {};
-      const byDim = new Map<string, Array<{ key: string | null; base: Num; current: Num; abs: Num; share: Num }>>();
+      const mixRate = spec.metric.kind === "avg";
+      type Item = { key: string | null; base: Num; current: Num; abs: Num; share: Num; rate?: Num; mix?: Num };
+      const byDim = new Map<string, Item[]>();
       for (const r of rows.filter((x) => x.row_type === "item")) {
         const list = byDim.get(String(r.dim)) ?? [];
-        list.push({ key: s(r.key), base: s(r.base), current: s(r.current), abs: s(r.abs), share: s(r.share) });
+        const item: Item = { key: s(r.key), base: s(r.base), current: s(r.current), abs: s(r.abs), share: s(r.share) };
+        if (mixRate) Object.assign(item, { rate: s(r.rate), mix: s(r.mix) });
+        list.push(item);
         byDim.set(String(r.dim), list);
       }
       const dims = [...byDim.entries()].map(([col, items]) => {
@@ -110,7 +116,7 @@ export async function runAnalysis(runner: DuckRunner, spec: AnalysisSpec, schema
       });
       // A dimensão que concentra a variação em menos grupos explica melhor; empate pela maior contribuição.
       dims.sort((a, b) => Math.abs(Number(b.items[0]?.share ?? 0)) - Math.abs(Number(a.items[0]?.share ?? 0)) || b.concentration - a.concentration);
-      return { ...base, ms, result: { kind: "decomposition", total: { base: s(totalRow.base), current: s(totalRow.current), abs: s(totalRow.abs) }, dims } };
+      return { ...base, ms, result: { kind: "decomposition", ...(mixRate ? { method: "mix_rate" as const } : {}), total: { base: s(totalRow.base), current: s(totalRow.current), abs: s(totalRow.abs) }, dims } };
     }
   }
 }

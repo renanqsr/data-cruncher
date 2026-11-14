@@ -102,7 +102,8 @@
     "convertBody": "Enter your email: we'll send a confirmation link. Once confirmed, the demo becomes your account, with everything you've done.",
     "convertSubmit": "Send confirmation link",
     "convertSent": "We sent a link to {email}. Open it in this browser to keep your data; then create your password on the account page.",
-    "convertExists": "That email already has an account. Sign in to it; the data from this demo isn't transferred."
+    "convertExists": "That email already has an account. Sign in to it; the data from this demo isn't transferred.",
+    "demoTerms": "By continuing, you accept the <terms>Terms of use</terms>."
   },
   "site": {
     "credit": "Built by renanqsr",
@@ -431,7 +432,10 @@
     "recheckDiff": "Recalculating gave a different result from the saved one. Don't rely on this evidence; calculate again with \"Adjust\".",
     "recheckError": "Couldn't recalculate right now. Check your connection and try again.",
     "adjust": "Adjust",
-    "hide": "Hide"
+    "hide": "Hide",
+    "mixRateNote": "For averages, each group contributes in two ways: its own average changed (average effect) and it became a larger or smaller part of the total (weight effect). The contributions add up exactly to the change.",
+    "rateEffect": "average effect: {value}",
+    "mixEffect": "weight effect: {value}"
   },
   "question": {
     "understood": "Here's how I understood it",
@@ -556,5 +560,97 @@
     "setPasswordBody": "Your account has no password yet. Create one to sign in with email and password.",
     "passwordCreated": "Password created.",
     "emailConfirmed": "Email confirmed. Your account is now permanent."
+  },
+  "legal": {
+    "updated": "Updated on {date}",
+    "contactTitle": "Contact",
+    "contactBody": "Questions, requests about your data or problem reports: {email}",
+    "contactPending": "the contact email will be published here before launch",
+    "termsTitle": "Terms of use",
+    "privacyTitle": "Privacy policy",
+    "back": "Back to home",
+    "terms": {
+      "s1": {
+        "title": "What Data Cruncher is",
+        "body": "Data Cruncher is a free tool for asking questions of spreadsheets and seeing where every number comes from. It is a personal portfolio project maintained by one person.\n\nThere is no guarantee of availability, uptime or support. The service may change or shut down; if that happens, we'll give reasonable notice so you can download what you need."
+      },
+      "s2": {
+        "title": "Your account",
+        "body": "You are responsible for keeping your password secret and for what happens in your account. The demo without sign-up is temporary: its data is deleted automatically 7 days after it was created, unless you turn it into an account."
+      },
+      "s3": {
+        "title": "Your data stays yours",
+        "body": "The files you upload remain yours. We use them only to answer your questions. Calculations run in your browser; the original file and a normalized copy are stored so you can recalculate later.\n\nWe don't sell or share your files, and there is no artificial intelligence reading your content."
+      },
+      "s4": {
+        "title": "Acceptable use",
+        "body": "Don't upload illegal content or other people's personal data without a legal basis (for example, without their consent or an obligation that justifies it). Don't try to bypass limits, access other accounts' data or overload the service.\n\nTo keep the service free, there are limits on file size, storage per account and uploads per day. Accounts that violate these terms may be suspended."
+      },
+      "s5": {
+        "title": "Reports and public links",
+        "body": "When you create a public link, anyone with the link can see the report without signing in. You are responsible for what you publish. You can turn the link off or delete the report at any time; the link stops working immediately."
+      },
+      "s6": {
+        "title": "Deletion",
+        "body": "Deleting a file permanently deletes the original and the normalized copy. Already published reports remain, with a notice that the source was deleted, until you delete them. Deleting your account deletes everything: files, questions and reports."
+      },
+      "s7": {
+        "title": "No warranty on results",
+        "body": "The numbers come from deterministic queries and each result shows where it came from, but they depend on the file you uploaded and on how its columns were understood. Check the source before making important decisions. The service is provided \"as is\"."
+      },
+      "s8": {
+        "title": "Changes to these terms",
+        "body": "If these terms change, the date above changes and we'll let you know the next time you sign in."
+      }
+    },
+    "privacy": {
+      "s1": {
+        "title": "Who handles the data",
+        "body": "Data Cruncher is maintained by one person (renanqsr), who is responsible for the data processing described here, under Brazil's General Data Protection Law (LGPD)."
+      },
+      "s2": {
+        "title": "What we store",
+        "body": "Account: email, password (only as a cryptographic hash, never as text) and preferred language. If you sign in with Google or GitHub, we receive the account's email and identifier.\n\nContent: the files you upload, each version's schema and quality, your questions, analyses, conclusions and reports.\n\nUnrecognized questions: the question text and the file's column names, never the rows, to improve the interpreter.\n\nUsage: aggregated visit metrics (Vercel Web Analytics, cookie-free and not identifying you) and technical error logs."
+      },
+      "s3": {
+        "title": "What for",
+        "body": "To provide the service you asked for (performance of a contract), protect the service from abuse (legitimate interest, including the captcha) and improve how questions are understood (legitimate interest, without file contents)."
+      },
+      "s4": {
+        "title": "Who we share it with",
+        "body": "Only with the providers that make the service work: Supabase (database, files and sign-in), Vercel (hosting), Cloudflare Turnstile (checking that you're a person), Gmail (sending account emails) and, if you choose, Google or GitHub (sign-in). Some are outside Brazil. We don't sell data."
+      },
+      "s5": {
+        "title": "How long",
+        "body": "As long as the account exists, or until you delete the item. The demo is deleted 7 days after it's created. When you delete your account, files are removed from storage immediately (or at the latest in the next daily cleanup) and everything else is deleted with it."
+      },
+      "s6": {
+        "title": "Cookies",
+        "body": "We only use essential cookies: the sign-in session, the language and the theme preference. There are no advertising or tracking cookies."
+      },
+      "s7": {
+        "title": "Your rights",
+        "body": "You can access and correct your data on the account page, download the original files you uploaded, and delete your account (which deletes everything). For any other request under the LGPD, write to the contact below."
+      },
+      "s8": {
+        "title": "Security",
+        "body": "Data travels encrypted. In the database, each account can only see its own space, and every write goes through functions that validate input. Even so, no system is perfectly secure: avoid uploading data you couldn't afford to expose."
+      }
+    }
+  },
+  "admin": {
+    "title": "Dashboard",
+    "back": "Back to the app",
+    "accounts": "Accounts",
+    "demos": "Active demos",
+    "questions": "Questions",
+    "analyses": "Analyses",
+    "reports": "Reports",
+    "shared": "{n} with link",
+    "storage": "Storage",
+    "pendingDeletions": "Pending storage deletions",
+    "unrecognized": "Unrecognized questions ({n})",
+    "recentQuestions": "Recent questions",
+    "spaceByAccount": "Storage by account (largest)"
   }
 }

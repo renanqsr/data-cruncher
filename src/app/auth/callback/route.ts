@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getServerSupabase } from "@/data/supabase/server";
+import { TERMS_VERSION } from "@/lib/legal";
 
 function safeNext(next: string | null) {
   return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/app";
@@ -13,7 +14,11 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await getServerSupabase();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL(next, origin));
+    if (!error) {
+      const accepted = await supabase.rpc("accept_terms", { p_version: TERMS_VERSION });
+      if (accepted.error) console.error("accept_terms", accepted.error);
+      return NextResponse.redirect(new URL(next, origin));
+    }
   }
   return NextResponse.redirect(new URL("/login?erro=oauth", origin));
 }

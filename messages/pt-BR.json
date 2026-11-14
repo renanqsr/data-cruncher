@@ -102,7 +102,8 @@
     "convertBody": "Informe seu e-mail: enviamos um link de confirmação. Ao confirmar, a demonstração vira sua conta, com tudo o que você já fez.",
     "convertSubmit": "Enviar link de confirmação",
     "convertSent": "Enviamos um link para {email}. Abra-o neste navegador para manter os dados; depois crie sua senha na tela de conta.",
-    "convertExists": "Esse e-mail já tem conta. Entre nela pelo login; os dados desta demonstração não são transferidos."
+    "convertExists": "Esse e-mail já tem conta. Entre nela pelo login; os dados desta demonstração não são transferidos.",
+    "demoTerms": "Ao continuar, você aceita os <terms>Termos de uso</terms>."
   },
   "site": {
     "credit": "Criado por renanqsr",
@@ -431,7 +432,10 @@
     "recheckDiff": "O recálculo deu um resultado diferente do gravado. Não use esta evidência; calcule de novo com \"Ajustar\".",
     "recheckError": "Não foi possível recalcular agora. Verifique a internet e tente de novo.",
     "adjust": "Ajustar",
-    "hide": "Ocultar"
+    "hide": "Ocultar",
+    "mixRateNote": "Para médias, cada grupo contribui de dois jeitos: a média dentro do grupo mudou (efeito da média) e o grupo passou a pesar mais ou menos no total (efeito do peso). As contribuições somam exatamente a variação.",
+    "rateEffect": "efeito da média: {value}",
+    "mixEffect": "efeito do peso: {value}"
   },
   "question": {
     "understood": "Entendi assim",
@@ -556,5 +560,97 @@
     "setPasswordBody": "Sua conta ainda não tem senha. Crie uma para entrar com e-mail e senha.",
     "passwordCreated": "Senha criada.",
     "emailConfirmed": "E-mail confirmado. Sua conta agora é permanente."
+  },
+  "legal": {
+    "updated": "Atualizado em {date}",
+    "contactTitle": "Contato",
+    "contactBody": "Dúvidas, pedidos sobre seus dados ou avisos de problema: {email}",
+    "contactPending": "o e-mail de contato será publicado aqui antes do lançamento",
+    "termsTitle": "Termos de uso",
+    "privacyTitle": "Política de privacidade",
+    "back": "Voltar ao início",
+    "terms": {
+      "s1": {
+        "title": "O que é o Data Cruncher",
+        "body": "O Data Cruncher é uma ferramenta gratuita para fazer perguntas a planilhas e ver de onde vem cada número. É um projeto pessoal, de portfólio, mantido por uma pessoa.\n\nNão há garantia de disponibilidade, de prazo de funcionamento nem de suporte. O serviço pode mudar ou ser encerrado; se isso acontecer, avisaremos com antecedência razoável para você baixar o que precisar."
+      },
+      "s2": {
+        "title": "Sua conta",
+        "body": "Você é responsável por manter sua senha em segredo e pelo que acontece na sua conta. A demonstração sem cadastro é temporária: os dados dela são apagados automaticamente 7 dias depois de criada, a menos que você a transforme em conta."
+      },
+      "s3": {
+        "title": "Seus dados continuam seus",
+        "body": "Os arquivos que você envia continuam sendo seus. Usamos esses arquivos só para responder às suas perguntas. Os cálculos rodam no seu navegador; o arquivo original e uma cópia normalizada ficam guardados para você recalcular depois.\n\nNão vendemos nem compartilhamos seus arquivos, e não existe inteligência artificial lendo o seu conteúdo."
+      },
+      "s4": {
+        "title": "Uso aceitável",
+        "body": "Não envie conteúdo ilegal nem dados pessoais de outras pessoas sem base legal para isso (por exemplo, sem o consentimento delas ou uma obrigação que justifique). Não tente contornar limites, acessar dados de outras contas ou sobrecarregar o serviço.\n\nPara manter o serviço gratuito, há limites de tamanho de arquivo, de espaço por conta e de envios por dia. Contas que violarem estes termos podem ser suspensas."
+      },
+      "s5": {
+        "title": "Relatórios e links públicos",
+        "body": "Ao criar um link público, qualquer pessoa com o link pode ver o relatório, sem login. Você é responsável pelo que publica. Você pode desligar o link ou apagar o relatório a qualquer momento; o link deixa de funcionar na hora."
+      },
+      "s6": {
+        "title": "Exclusão",
+        "body": "Apagar um arquivo apaga de verdade o original e a cópia normalizada. Relatórios já publicados continuam existindo, com um aviso de que a origem foi apagada, até que você os apague. Excluir a conta apaga tudo: arquivos, perguntas e relatórios."
+      },
+      "s7": {
+        "title": "Sem garantias sobre os resultados",
+        "body": "Os números vêm de consultas determinísticas e cada resultado mostra de onde veio, mas eles dependem do arquivo que você enviou e de como as colunas foram entendidas. Confira a origem antes de tomar decisões importantes. O serviço é oferecido \"no estado em que se encontra\"."
+      },
+      "s8": {
+        "title": "Mudanças nestes termos",
+        "body": "Se estes termos mudarem, a data acima muda e avisaremos na próxima vez que você entrar."
+      }
+    },
+    "privacy": {
+      "s1": {
+        "title": "Quem cuida dos dados",
+        "body": "O Data Cruncher é mantido por uma pessoa (renanqsr), responsável pelo tratamento dos dados descrito aqui, nos termos da Lei Geral de Proteção de Dados (LGPD)."
+      },
+      "s2": {
+        "title": "O que guardamos",
+        "body": "Conta: e-mail, senha (só como resumo criptográfico, nunca em texto) e idioma preferido. Se você entrar com Google ou GitHub, recebemos o e-mail e o identificador da conta.\n\nConteúdo: os arquivos que você envia, o esquema e a qualidade de cada versão, suas perguntas, análises, conclusões e relatórios.\n\nPerguntas não entendidas: o texto da pergunta e os nomes das colunas do arquivo, nunca as linhas, para melhorar o interpretador.\n\nUso: métricas agregadas de visitas (Vercel Web Analytics, sem cookies e sem identificar você) e registros técnicos de erros."
+      },
+      "s3": {
+        "title": "Para quê",
+        "body": "Para prestar o serviço que você pediu (execução de contrato), proteger o serviço contra abuso (legítimo interesse, inclusive o captcha) e melhorar o entendimento das perguntas (legítimo interesse, sem o conteúdo dos arquivos)."
+      },
+      "s4": {
+        "title": "Com quem compartilhamos",
+        "body": "Só com os fornecedores que fazem o serviço funcionar: Supabase (banco de dados, arquivos e login), Vercel (hospedagem), Cloudflare Turnstile (verificação de que você é uma pessoa), Gmail (envio dos e-mails da conta) e, se você escolher, Google ou GitHub (login). Alguns ficam fora do Brasil. Não vendemos dados."
+      },
+      "s5": {
+        "title": "Por quanto tempo",
+        "body": "Enquanto a conta existir, ou até você apagar o item. A demonstração é apagada 7 dias depois de criada. Ao excluir a conta, os arquivos saem do armazenamento na hora (ou, no máximo, na limpeza diária seguinte) e o restante é apagado junto."
+      },
+      "s6": {
+        "title": "Cookies",
+        "body": "Usamos só cookies essenciais: o da sessão de login, o do idioma e a preferência de tema. Não há cookies de publicidade nem de rastreamento."
+      },
+      "s7": {
+        "title": "Seus direitos",
+        "body": "Você pode acessar e corrigir seus dados na tela de conta, baixar os arquivos originais que enviou, e excluir a conta (o que apaga tudo). Para qualquer outro pedido previsto na LGPD, escreva para o contato abaixo."
+      },
+      "s8": {
+        "title": "Segurança",
+        "body": "Os dados trafegam criptografados. No banco, cada conta só enxerga o próprio espaço, e toda gravação passa por funções que validam a entrada. Mesmo assim, nenhum sistema é perfeitamente seguro: evite enviar dados que você não poderia expor."
+      }
+    }
+  },
+  "admin": {
+    "title": "Painel",
+    "back": "Voltar ao app",
+    "accounts": "Contas",
+    "demos": "Demonstrações ativas",
+    "questions": "Perguntas",
+    "analyses": "Análises",
+    "reports": "Relatórios",
+    "shared": "{n} com link",
+    "storage": "Armazenamento",
+    "pendingDeletions": "Exclusões pendentes no Storage",
+    "unrecognized": "Perguntas não entendidas ({n})",
+    "recentQuestions": "Perguntas recentes",
+    "spaceByAccount": "Espaço por conta (maiores)"
   }
 }

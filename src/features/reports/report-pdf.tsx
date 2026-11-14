@@ -128,6 +128,7 @@ function Result({ result, spec, schema, locale, t }: { result: AnalysisResult; s
       return (
         <View>
           {trio(total.base, total.current, pct)}
+          {result.method === "mix_rate" ? <Text style={s.small}>{t("evidence.mixRateNote")}</Text> : null}
           {result.dims.map((dim) => {
             const column = schema.columns.find((c) => c.name === dim.col);
             const items = dim.items.slice(0, 8);
