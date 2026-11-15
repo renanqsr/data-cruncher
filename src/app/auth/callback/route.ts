@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getServerSupabase } from "@/data/supabase/server";
+import { publicOrigin } from "@/lib/http/origin";
 import { TERMS_VERSION } from "@/lib/legal";
 
 function safeNext(next: string | null) {
@@ -8,7 +9,8 @@ function safeNext(next: string | null) {
 
 /** Retorno do login com Google/GitHub (PKCE): troca o código pela sessão. */
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = request.nextUrl;
+  const { searchParams } = request.nextUrl;
+  const origin = publicOrigin(request);
   const code = searchParams.get("code");
   const next = safeNext(searchParams.get("next"));
   if (code) {

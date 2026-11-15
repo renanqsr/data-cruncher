@@ -1,6 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { getServerSupabase } from "@/data/supabase/server";
+import { publicOrigin } from "@/lib/http/origin";
 import { TERMS_VERSION } from "@/lib/legal";
 
 const DESTINATIONS: Record<string, string> = {
@@ -14,7 +15,7 @@ export async function POST(request: NextRequest) {
   const form = await request.formData();
   const tokenHash = String(form.get("token_hash") ?? "");
   const type = String(form.get("type") ?? "");
-  const origin = request.nextUrl.origin;
+  const origin = publicOrigin(request);
 
   if (!tokenHash || !(type in DESTINATIONS)) {
     return NextResponse.redirect(new URL("/auth/confirm", origin), 303);

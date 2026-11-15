@@ -1,0 +1,30 @@
+# Data Cruncher no Docker, falando com o Supabase local (npm run db:start) do seu PC.
+# Subir:  docker compose --env-file .env.local up --build -d
+# Os NEXT_PUBLIC_* vêm do --env-file (substituição de variáveis) e entram no build;
+# as variáveis só de servidor entram em tempo de execução pelo env_file.
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+    image: data-cruncher:local
+    env_file: .env.local
+    environment:
+      # O navegador usa 127.0.0.1:54321; dentro do container isso seria o próprio container.
+      SUPABASE_INTERNAL_URL: http://host.docker.internal:54321
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    restart: unless-stopped

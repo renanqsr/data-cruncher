@@ -27,7 +27,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SkipLink />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange nonce={nonce}>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
-          <Analytics />
+          {/* O script de métricas só existe na Vercel (fora dela, como no Docker, daria 404). */}
+          {process.env.VERCEL ? <Analytics /> : null}
         </ThemeProvider>
       </body>
     </html>

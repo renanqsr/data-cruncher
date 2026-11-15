@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { publicOrigin } from "@/lib/http/origin";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_COOKIE_NAME, isSupabaseConfigured, supabasePublicConfig, supabaseServerUrl } from "@/data/supabase/config";
 import { isLocale, LOCALE_COOKIE, negotiateLocale, normalizeLocale } from "@/i18n/config";
@@ -47,7 +48,7 @@ export async function proxy(request: NextRequest) {
     const { data } = await supabase.auth.getClaims();
     const path = request.nextUrl.pathname;
     if (!data?.claims && (path === "/app" || path.startsWith("/app/") || path === "/admin")) {
-      const login = new URL("/login", request.url);
+      const login = new URL("/login", publicOrigin(request));
       login.searchParams.set("next", path + request.nextUrl.search);
       const redirect = NextResponse.redirect(login);
       redirect.headers.set("Content-Security-Policy", csp);

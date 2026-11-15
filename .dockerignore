@@ -1,0 +1,43 @@
+# Contexto de build do Docker: só o necessário para instalar e compilar.
+
+# dependências e builds (instalados/gerados dentro da imagem)
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# gerado pelo build a partir de node_modules + vendor/ (scripts/prepare-duckdb.mjs)
+public/duckdb
+
+# testes e relatórios
+test-results
+playwright-report
+blob-report
+tests/fixtures/generated
+
+# git, editores, sistema
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# segredos: nunca entram no contexto
+.env*
+!.env.example
+*.pem
+
+# supabase local
+supabase/.temp
+supabase/.branches
+
+# os próprios arquivos de Docker (mudar só eles não deve invalidar o cache do COPY . .)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# vercel
+.vercel
