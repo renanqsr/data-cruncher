@@ -435,3 +435,46 @@ enabled = true
 # formatted with uppercase keywords, indent 2, max width 180, trailing commas,
 # and column/key alignment. Set to "null" to emit raw, unformatted SQL.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}"
+
+# ---------------------------------------------------------------------------
+# Produção (projeto data-cruncher, sa-east-1). `npx supabase config push` usa este bloco
+# no projeto ligado. Segredos SÓ por env(...): defina-os no terminal antes do push
+# (veja docs/CONFIGURACAO-EXTERNA.md). Nunca cole segredos aqui.
+# ---------------------------------------------------------------------------
+[remotes.production]
+project_id = "uvymhgbrzehixcoxfqmz"
+
+[remotes.production.auth]
+site_url = "https://data-cruncher.vercel.app"
+additional_redirect_urls = [
+  "https://data-cruncher.vercel.app/**",
+  "http://localhost:3000/**",
+]
+
+[remotes.production.auth.captcha]
+enabled = true
+provider = "turnstile"
+secret = "env(TURNSTILE_SECRET_KEY)"
+
+[remotes.production.auth.email.smtp]
+enabled = true
+host = "smtp.gmail.com"
+port = 465
+user = "env(SMTP_USER)"
+pass = "env(SMTP_PASS)"
+admin_email = "env(SMTP_USER)"
+sender_name = "Data Cruncher"
+
+[remotes.production.auth.external.google]
+enabled = true
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false
+
+[remotes.production.auth.external.github]
+enabled = true
+client_id = "env(GITHUB_CLIENT_ID)"
+secret = "env(GITHUB_CLIENT_SECRET)"
+
+[remotes.production.storage.vector]
+enabled = false
