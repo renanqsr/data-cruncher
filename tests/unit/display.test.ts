@@ -27,7 +27,7 @@ describe("formatação para leitura", () => {
   });
 
   it("chaves de grupo: meses, trimestres, sim/não", () => {
-    expect(formatKey("2026-09", undefined, "month", "en")).toBe("Sep/2026");
+    expect(formatKey("2026-09", undefined, "month", "en")).toBe("Sep 2026");
     expect(formatKey("2026-T3", undefined, "quarter", "pt-BR")).toBe("3º tri/2026");
     expect(formatKey("true", { name: "x", type: "boolean", nullCount: 0, distinctCount: 2 }, undefined, "pt-BR")).toBe("sim");
     expect(formatKey(null, undefined, undefined, "pt-BR")).toBe("(vazio)");

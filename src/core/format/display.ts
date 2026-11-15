@@ -8,6 +8,9 @@ import type { ColumnSchema, DatasetSchema } from "@/core/spec/dataset-schema";
 export type Locale = "pt-BR" | "en";
 export type ValueKind = "number" | "integer" | "BRL" | "USD" | "percent" | "days" | "date";
 
+/** "set/2026" em português, "Sep 2026" em inglês. */
+const monthYear = (m: number, y: number | string, locale: Locale) => (locale === "en" ? `${MONTHS.en[m - 1]} ${y}` : `${MONTHS["pt-BR"][m - 1]}/${y}`);
+
 const MONTHS: Record<Locale, string[]> = {
   "pt-BR": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -90,11 +93,11 @@ export function formatRange(range: { from?: string; to?: string }, locale: Local
     const [ty, tm, td] = to.split("-").map(Number) as [number, number, number];
     if (fd === 1 && td === 1) {
       const months = (ty - fy) * 12 + (tm - fm);
-      if (months === 1) return `${MONTHS[locale][fm - 1]}/${fy}`;
+      if (months === 1) return monthYear(fm, fy, locale);
       if (months === 12 && fm === 1) return String(fy);
       if (months === 3 && (fm - 1) % 3 === 0) return locale === "en" ? `Q${(fm + 2) / 3} ${fy}` : `${(fm + 2) / 3}º tri/${fy}`;
       const last = new Date(Date.UTC(ty, tm - 1, 0));
-      return `${MONTHS[locale][fm - 1]}/${fy} – ${MONTHS[locale][last.getUTCMonth()]}/${last.getUTCFullYear()}`;
+      return `${monthYear(fm, fy, locale)} – ${monthYear(last.getUTCMonth() + 1, last.getUTCFullYear(), locale)}`;
     }
     const end = new Date(Date.UTC(ty, tm - 1, td - 1)).toISOString().slice(0, 10);
     return `${formatDate(from, locale)} – ${formatDate(end, locale)}`;
@@ -108,7 +111,7 @@ export function formatKey(key: string | null, column: ColumnSchema | undefined, 
   if (key === null) return locale === "en" ? "(empty)" : "(vazio)";
   if (bucket === "month") {
     const [y, m] = key.split("-");
-    return `${MONTHS[locale][Number(m) - 1] ?? m}/${y}`;
+    return Number(m) >= 1 && Number(m) <= 12 ? monthYear(Number(m), y!, locale) : key;
   }
   if (bucket === "quarter") {
     const [y, q] = key.split("-T");
