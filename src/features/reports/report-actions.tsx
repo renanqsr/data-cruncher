@@ -71,7 +71,8 @@ export function ReportActions({
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const link = shareUrl;
+  // Estado local: a tela muda assim que a RPC responde, sem esperar o servidor redesenhar.
+  const [link, setLink] = useState<string | null>(shareUrl);
 
   async function act(name: string, fn: () => Promise<void>) {
     setBusy(name);
@@ -155,14 +156,14 @@ export function ReportActions({
                 {copied ? t("copied") : t("copy")}
               </Button>
             </div>
-            <Button variant="quiet" className="self-start text-sm" disabled={busy !== null} onClick={() => void act("unshare", async () => { await rpc("set_report_share", { p_report_id: reportId, p_enabled: false }); router.refresh(); })}>
+            <Button variant="quiet" className="self-start text-sm" disabled={busy !== null} onClick={() => void act("unshare", async () => { await rpc("set_report_share", { p_report_id: reportId, p_enabled: false }); setLink(null); setCopied(false); router.refresh(); })}>
               {t("unshare")}
             </Button>
           </>
         ) : (
           <>
             <p className="text-[15px] text-muted">{t("shareHint")}</p>
-            <Button variant="secondary" className="self-start" disabled={busy !== null} onClick={() => void act("share", async () => { await rpc("set_report_share", { p_report_id: reportId, p_enabled: true }); router.refresh(); })}>
+            <Button variant="secondary" className="self-start" disabled={busy !== null} onClick={() => void act("share", async () => { const token = await rpc("set_report_share", { p_report_id: reportId, p_enabled: true }); setLink(`${window.location.origin}/r/${token}`); router.refresh(); })}>
               {t("share")}
             </Button>
           </>

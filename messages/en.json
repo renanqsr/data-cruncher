@@ -459,7 +459,10 @@
     "newAnalysis": "New analysis for this question",
     "newerVersion": "This file has a newer version ({newest}). This question keeps using version {current}.",
     "askOnNewest": "Ask again on version {n}",
-    "versionGone": "The file version this question used was deleted. The evidence can no longer be recalculated; published reports remain available."
+    "versionGone": "The file version this question used was deleted. The evidence can no longer be recalculated; published reports remain available.",
+    "calculate": "Calculate",
+    "adjustFirst": "Adjust first",
+    "confirmHint": "Check the pieces above: that's exactly what will be calculated."
   },
   "conclusions": {
     "title": "Conclusions",

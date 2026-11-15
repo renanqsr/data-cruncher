@@ -1,6 +1,6 @@
 import { decodeBytes, sha256Hex, type SourceEncoding } from "@/core/ingest/decode";
 import type { ColumnDecision } from "@/core/ingest/formats";
-import { readWorkbook, sheetToCsv, type Workbook } from "@/core/ingest/xlsx";
+import type { Workbook } from "@/core/ingest/xlsx";
 import { rpc, RpcError } from "@/data/rpc";
 import { getBrowserSupabase } from "@/data/supabase/browser";
 import { getBrowserRunner } from "@/engine/browser-runner";
@@ -41,10 +41,13 @@ export async function readFile(file: File, sheet?: string, maxCsv = MAX_CSV_BYTE
   const sha256 = await sha256Hex(bytes);
   const meta = { name: file.name, size: file.size, format, type: file.type || (format === "xlsx" ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : "text/csv") } as const;
   if (format === "xlsx") {
+    // O leitor de Excel (~360 KB) só baixa quando alguém envia um .xlsx.
+    const { readWorkbook, sheetToCsv } = await import("@/core/ingest/xlsx");
     let workbook: Workbook;
     try {
       workbook = readWorkbook(bytes);
-    } catch {
+    } catch (error) {
+      console.error("readWorkbook", error);
       throw new UploadError("unreadable");
     }
     const chosen = sheet && workbook.sheets.includes(sheet) ? sheet : workbook.sheets[0]!;

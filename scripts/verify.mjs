@@ -1,5 +1,5 @@
 // Verificação completa antes de considerar uma etapa pronta: npm run verify
-// typecheck → lint → testes unitários → avaliação do interpretador (quando existir) → build.
+// typecheck → lint → testes unitários → avaliação do interpretador → build → orçamento de tamanho.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
@@ -9,6 +9,7 @@ const steps = [
   ["testes", "npm test"],
   ...(existsSync("scripts/eval-interpreter.ts") ? [["eval do interpretador", "npx tsx scripts/eval-interpreter.ts --check"]] : []),
   ["build", "npm run build"],
+  ["orçamento de tamanho", "node scripts/check-bundle.mjs"],
 ];
 
 const results = [];

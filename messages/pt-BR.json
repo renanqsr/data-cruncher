@@ -459,7 +459,10 @@
     "newAnalysis": "Nova análise sobre esta pergunta",
     "newerVersion": "Este arquivo tem uma versão mais nova ({newest}). Esta pergunta continua usando a versão {current}.",
     "askOnNewest": "Perguntar de novo na versão {n}",
-    "versionGone": "A versão de arquivo usada por esta pergunta foi apagada. As evidências não podem mais ser recalculadas; os relatórios publicados continuam disponíveis."
+    "versionGone": "A versão de arquivo usada por esta pergunta foi apagada. As evidências não podem mais ser recalculadas; os relatórios publicados continuam disponíveis.",
+    "calculate": "Calcular",
+    "adjustFirst": "Ajustar antes",
+    "confirmHint": "Confira as peças acima: é exatamente isso que será calculado."
   },
   "conclusions": {
     "title": "Conclusões",

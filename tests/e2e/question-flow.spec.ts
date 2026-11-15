@@ -12,6 +12,7 @@ test("'Por que caiu?' mostra a decomposição com o Sul em primeiro e confere o 
   await page.getByRole("button", { name: "Por que as vendas caíram em setembro de 2026?" }).click();
   await page.waitForURL(/\/app\/questions\//);
   await expect(page.getByRole("heading", { name: "Entendi assim" })).toBeVisible();
+  await page.getByRole("button", { name: "Calcular", exact: true }).click();
   await expect(page.getByText("Evidência 1").first()).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("heading", { name: "Por regiao" })).toBeVisible();
   await expect(page.getByText(/^Sul responde por/)).toBeVisible();

@@ -10,6 +10,7 @@ test("publicar relatório, compartilhar, exportar e avisar quando a origem é ap
   await page.getByRole("button", { name: "Usar dados de exemplo" }).click();
   await page.waitForURL(/\/app\?dataset=/, { timeout: 150_000 });
   await page.getByRole("button", { name: "Qual região vendeu mais em setembro de 2026?" }).click();
+  await page.getByRole("button", { name: "Calcular", exact: true }).click();
   await expect(page.getByText("Evidência 1").first()).toBeVisible({ timeout: 60_000 });
   await expect(page.getByLabel("Conclusão 1")).toHaveValue(/lidera/);
 

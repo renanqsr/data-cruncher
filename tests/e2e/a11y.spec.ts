@@ -23,6 +23,7 @@ test("telas públicas e do app passam no axe", async ({ page }) => {
   await audit(page, "/app");
   const appUrl = page.url();
   await page.getByRole("button", { name: "Por que as vendas caíram em setembro de 2026?" }).click();
+  await page.getByRole("button", { name: "Calcular", exact: true }).click();
   await expect(page.getByText("Evidência 1").first()).toBeVisible({ timeout: 90_000 });
   await audit(page, "/app/questions");
   await page.goto(appUrl);

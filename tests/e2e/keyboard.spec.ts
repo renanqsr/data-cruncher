@@ -17,6 +17,9 @@ test("teclado: pular cabeçalho, perguntar e navegar no gráfico", async ({ page
   await page.keyboard.type("Faturamento por região em 2026");
   await page.keyboard.press("Enter");
   await page.waitForURL(/\/app\/questions\//);
+  // Nada é calculado antes de conferir os chips: o botão Calcular também funciona pelo teclado.
+  await page.getByRole("button", { name: "Calcular", exact: true }).focus();
+  await page.keyboard.press("Enter");
   await expect(page.getByText("Evidência 1").first()).toBeVisible({ timeout: 90_000 });
 
   // A primeira barra recebe foco pelo Tab e mostra a dica com o valor (o mesmo que está na tabela).

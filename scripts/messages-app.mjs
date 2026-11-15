@@ -339,6 +339,9 @@ const T = {
   },
   question: {
     understood: ["Entendi assim", "Here's how I understood it"],
+    calculate: ["Calcular", "Calculate"],
+    adjustFirst: ["Ajustar antes", "Adjust first"],
+    confirmHint: ["Confira as peças acima: é exatamente isso que será calculado.", "Check the pieces above: that's exactly what will be calculated."],
     notSure: ["Não tenho certeza", "I'm not sure"],
     lowConfidence: ["Não entendi a pergunta com segurança. Montei o que deu; confira e ajuste abaixo antes de calcular.", "I couldn't understand the question with confidence. I filled in what I could; check and adjust it below before calculating."],
     refuse_forecast: ["Não fazemos previsões: só respondemos com o que está nos dados. Você pode ver a tendência por mês abaixo.", "We don't make forecasts: we only answer with what's in the data. You can look at the monthly trend below."],

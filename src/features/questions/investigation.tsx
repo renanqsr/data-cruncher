@@ -29,7 +29,7 @@ export interface InvestigationProps {
   isDemo: boolean;
 }
 
-type Mode = { kind: "idle" } | { kind: "builder"; initial?: AnalysisSpec; replaces?: string } | { kind: "running" };
+type Mode = { kind: "idle" } | { kind: "confirm" } | { kind: "builder"; initial?: AnalysisSpec; replaces?: string } | { kind: "running" };
 
 export function Investigation(props: InvestigationProps) {
   const { investigation, schema, version, versions } = props;
@@ -67,7 +67,7 @@ export function Investigation(props: InvestigationProps) {
   // Primeira visita: com confiança, já nasce calculando; sem confiança, abre o construtor preenchido.
   const firstVisit = props.analyses.length === 0;
   const [mode, setMode] = useState<Mode>(() =>
-    !firstVisit ? { kind: "idle" } : confident ? { kind: "running" } : { kind: "builder", initial: partial },
+    !firstVisit ? { kind: "idle" } : confident ? { kind: "confirm" } : { kind: "builder", initial: partial },
   );
 
   function run(spec: AnalysisSpec, origin: SavedAnalysis["origin"]) {
@@ -101,14 +101,12 @@ export function Investigation(props: InvestigationProps) {
     }
   }
 
-  // Na primeira visita: calcula o que foi entendido ou guarda a pergunta não entendida
-  // (só texto e nomes de colunas) para melhorar o interpretador.
+  // Na primeira visita sem confiança, guarda a pergunta (só texto e nomes de colunas) para
+  // melhorar o interpretador. Com confiança, nada é calculado antes de a pessoa conferir os chips.
   useEffect(() => {
     if (started.current || !firstVisit) return;
     started.current = true;
-    if (confident && interpretation.outcome === "answer") {
-      void execute(interpretation.spec, "interpreter");
-    } else {
+    if (!confident) {
       rpc("record_unrecognized_question", {
         p_question: investigation.question,
         p_columns: schema.columns.map((c) => c.name),
@@ -180,6 +178,15 @@ export function Investigation(props: InvestigationProps) {
               ))}
             </ul>
             {interpretation.warnings.includes("partial_period") ? <p className="text-sm text-warn">{t("partialPeriod")}</p> : null}
+            {mode.kind === "confirm" ? (
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Button onClick={() => run(interpretation.spec, "interpreter")}>{t("calculate")}</Button>
+                <Button variant="secondary" onClick={() => setMode({ kind: "builder", initial: interpretation.spec })}>
+                  {t("adjustFirst")}
+                </Button>
+                <span className="text-sm text-muted">{t("confirmHint")}</span>
+              </div>
+            ) : null}
           </>
         ) : (
           <p className="max-w-[62ch]">

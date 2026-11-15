@@ -38,6 +38,6 @@ Modelo de ameaças da v1 e onde cada defesa está. Cada falha do projeto antigo 
 
 ## Verificações de rotina
 
-- `npm audit --omit=dev`: 0 vulnerabilidades em produção (15/11/2026).
+- `npm audit --omit=dev`: 0 vulnerabilidades em produção (15/11/2026). Em desenvolvimento restam 7 alertas moderados do `minimatch` usado pelo `@typescript-eslint` (negação de serviço com padrões glob maliciosos). O risco foi aceito: ele só roda no lint, com padrões do próprio projeto, e some quando o `typescript-eslint` atualizar a dependência.
 - Advisors de segurança do Supabase limpos antes da troca (marco 4).
 - Varredura de segredos no histórico antes de tornar o repositório público.
