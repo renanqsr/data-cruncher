@@ -15,7 +15,7 @@ export async function AuthShell({ title, children, aside }: { title: string; chi
           </Link>
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-wrap gap-10 px-4 py-10 md:px-6 md:py-16">
+      <main id="conteudo" tabIndex={-1} className="outline-none mx-auto flex w-full max-w-6xl flex-1 flex-wrap gap-10 px-4 py-10 md:px-6 md:py-16">
         <section className="min-w-0 flex-[999_1_420px]">
           <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight md:text-5xl">{title}</h1>
           <p className="mt-4 max-w-[46ch] text-lg text-muted">{t("auth.brandLine")}</p>

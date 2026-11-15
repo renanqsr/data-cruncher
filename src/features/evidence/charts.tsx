@@ -49,7 +49,7 @@ export function BarChart({ data, label, diverging = false }: { data: ChartDatum[
   const current = active === null ? null : geo.bars[active];
   return (
     <div ref={ref} className="relative">
-      <svg width={width} height={geo.height} role="img" aria-label={label} className="block overflow-visible">
+      <svg width={width} height={geo.height} role="group" aria-label={label} className="block overflow-visible">
         {geo.hasNegative ? <line x1={geo.zeroX} x2={geo.zeroX} y1={0} y2={geo.height} className="stroke-rule" strokeWidth={1} /> : null}
         {geo.bars.map((bar) => {
           const d = data[bar.index]!;
@@ -64,6 +64,7 @@ export function BarChart({ data, label, diverging = false }: { data: ChartDatum[
                 fill={active === bar.index ? "var(--rule)" : "transparent"}
                 fillOpacity={0.35}
                 tabIndex={0}
+                role="img"
                 aria-label={`${d.label}: ${d.display}`}
                 onMouseEnter={() => setActive(bar.index)}
                 onMouseLeave={() => setActive(null)}
@@ -106,7 +107,7 @@ export function TimeChart({ data, label, tick }: { data: ChartDatum[]; label: st
   const current = active === null ? null : geo.columns[active];
   return (
     <div ref={ref} className="relative">
-      <svg width={width} height={height} role="img" aria-label={label} className="block">
+      <svg width={width} height={height} role="group" aria-label={label} className="block">
         {geo.ticks.map((t) => (
           <g key={t.value}>
             <line x1={geo.plot.x} x2={geo.plot.x + geo.plot.w} y1={t.y} y2={t.y} className="stroke-rule" strokeWidth={1} />
@@ -130,6 +131,7 @@ export function TimeChart({ data, label, tick }: { data: ChartDatum[]; label: st
               height={c.hit.h}
               fill="transparent"
               tabIndex={0}
+              role="img"
               aria-label={`${c.label}: ${data[c.index]!.display}`}
               onMouseEnter={() => setActive(c.index)}
               onMouseLeave={() => setActive(null)}

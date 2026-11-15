@@ -33,7 +33,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-4 py-12 md:px-6 md:py-20">
+      <main id="conteudo" tabIndex={-1} className="outline-none mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-4 py-12 md:px-6 md:py-20">
         {conta === "apagada" ? <Notice tone="ok">{t("home.accountDeleted")}</Notice> : null}
         <section className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
           <div className="flex flex-col gap-6">

@@ -193,6 +193,7 @@ export function UploadFlow({ datasetId, defaultName, limits }: { datasetId?: str
         <input
           ref={input}
           type="file"
+          aria-label={t("upload.choose")}
           accept=".csv,.xlsx,.txt,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
           className="sr-only"
           onChange={(e) => {

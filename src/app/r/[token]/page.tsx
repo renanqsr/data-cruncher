@@ -35,7 +35,7 @@ export default async function SharedReportPage({ params }: { params: Promise<{ t
           <LanguageSwitch current={locale} />
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 py-10 md:px-6">
+      <main id="conteudo" tabIndex={-1} className="outline-none mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 py-10 md:px-6">
         <p className="border-l-2 border-evidence pl-4 text-[15px] text-muted">{t("report.publicNote")}</p>
         <ReportView snapshot={snapshot} title={shared.title} deletedSources={shared.deletedSources.map((d) => d.versionId)} />
       </main>

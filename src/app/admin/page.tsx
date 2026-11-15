@@ -62,7 +62,7 @@ export default async function AdminPage() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 py-10 md:px-6">
+      <main id="conteudo" tabIndex={-1} className="outline-none mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 py-10 md:px-6">
         <div className="flex flex-col gap-2">
           <TextLink href="/app" className="text-[15px] text-muted">
             ← {t("back")}

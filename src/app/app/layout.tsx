@@ -18,7 +18,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="flex min-h-dvh flex-col">
       <AppHeader demoExpiresAt={demoExpiresAt} />
       <EnginePrefetch />
-      <div className="flex-1">{children}</div>
+      <div id="conteudo" tabIndex={-1} className="flex-1 outline-none">
+        {children}
+      </div>
       <SiteFooter />
     </div>
   );

@@ -23,7 +23,7 @@ export async function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
           </Link>
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-12 md:px-6">
+      <main id="conteudo" tabIndex={-1} className="outline-none mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-12 md:px-6">
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-4xl font-semibold tracking-tight md:text-5xl">{kind === "terms" ? t("termsTitle") : t("privacyTitle")}</h1>
           <p className="font-mono text-xs text-muted">{t("updated", { date: format.dateTime(new Date(`${TERMS_VERSION}T12:00:00Z`), { dateStyle: "long" }) })}</p>

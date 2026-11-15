@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 import { headers } from "next/headers";
 import { Analytics } from "@/features/site/analytics";
+import { SkipLink } from "@/features/site/skip-link";
 import { fontVariables } from "@/ui/fonts";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body className="bg-bg text-ink">
+        <SkipLink />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange nonce={nonce}>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
           <Analytics />

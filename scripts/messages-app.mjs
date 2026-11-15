@@ -485,6 +485,9 @@ const T = {
     exampleChip3: ["por regiao", "by region"],
     exampleCaption: ["Cada evidência traz o arquivo, a versão e a consulta usada.", "Every piece of evidence carries the file, the version and the query used."],
   },
+  site: {
+    skipToContent: ["Pular para o conteúdo", "Skip to content"],
+  },
   admin: {
     title: ["Painel", "Dashboard"],
     back: ["Voltar ao app", "Back to the app"],
