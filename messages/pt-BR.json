@@ -653,5 +653,15 @@
     "unrecognized": "Perguntas não entendidas ({n})",
     "recentQuestions": "Perguntas recentes",
     "spaceByAccount": "Espaço por conta (maiores)"
+  },
+  "errorPages": {
+    "notFoundTitle": "Página não encontrada",
+    "notFoundBody": "O endereço pode estar errado, ou o conteúdo foi apagado. Links públicos param de funcionar quando o autor desliga o compartilhamento.",
+    "goApp": "Ir para o app",
+    "goHome": "Página inicial",
+    "errorTitle": "Algo deu errado nesta página",
+    "errorBody": "Nada do que você salvou foi perdido. Tente de novo; se continuar, recarregue a página ou volte mais tarde.",
+    "errorCode": "Código do erro: {code}",
+    "retry": "Tentar de novo"
   }
 }

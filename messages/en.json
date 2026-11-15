@@ -653,5 +653,15 @@
     "unrecognized": "Unrecognized questions ({n})",
     "recentQuestions": "Recent questions",
     "spaceByAccount": "Storage by account (largest)"
+  },
+  "errorPages": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The address may be wrong, or the content was deleted. Public links stop working when the author turns sharing off.",
+    "goApp": "Go to the app",
+    "goHome": "Home page",
+    "errorTitle": "Something went wrong on this page",
+    "errorBody": "Nothing you saved was lost. Try again; if it persists, reload the page or come back later.",
+    "errorCode": "Error code: {code}",
+    "retry": "Try again"
   }
 }

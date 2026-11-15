@@ -488,6 +488,16 @@ const T = {
   site: {
     skipToContent: ["Pular para o conteúdo", "Skip to content"],
   },
+  errorPages: {
+    notFoundTitle: ["Página não encontrada", "Page not found"],
+    notFoundBody: ["O endereço pode estar errado, ou o conteúdo foi apagado. Links públicos param de funcionar quando o autor desliga o compartilhamento.", "The address may be wrong, or the content was deleted. Public links stop working when the author turns sharing off."],
+    goApp: ["Ir para o app", "Go to the app"],
+    goHome: ["Página inicial", "Home page"],
+    errorTitle: ["Algo deu errado nesta página", "Something went wrong on this page"],
+    errorBody: ["Nada do que você salvou foi perdido. Tente de novo; se continuar, recarregue a página ou volte mais tarde.", "Nothing you saved was lost. Try again; if it persists, reload the page or come back later."],
+    errorCode: ["Código do erro: {code}", "Error code: {code}"],
+    retry: ["Tentar de novo", "Try again"],
+  },
   admin: {
     title: ["Painel", "Dashboard"],
     back: ["Voltar ao app", "Back to the app"],
