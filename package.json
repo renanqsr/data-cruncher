@@ -23,7 +23,8 @@
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local --schema public > src/data/database.types.ts",
     "verify": "node scripts/verify.mjs",
-    "e2e:smoke": "playwright test tests/e2e/data-flow.spec.ts tests/e2e/question-flow.spec.ts --project=chromium"
+    "e2e:smoke": "playwright test tests/e2e/data-flow.spec.ts tests/e2e/question-flow.spec.ts --project=chromium",
+    "deploy:check": "node scripts/check-deploy.mjs"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",
