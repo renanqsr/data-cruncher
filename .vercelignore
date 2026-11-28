@@ -1,0 +1,32 @@
+# A CLI da Vercel NAO aplica o .gitignore deste projeto: sem este arquivo, o .env.cloud sobe junto.
+# Antes de publicar: npx vercel deploy --dry --json (nenhum .env pode aparecer, fora o .env.example).
+
+# segredos
+.env
+.env.*
+!.env.example
+*.pem
+
+# locais e gerados (o build refaz o que precisa)
+/.claude
+/.git
+/.vercel
+/.next
+/out
+node_modules
+/coverage
+/next-env.d.ts
+*.tsbuildinfo
+/playwright-report
+/test-results
+/blob-report
+/public/duckdb
+/tests/fixtures/generated
+
+# supabase local: o banco e publicado pela CLI do Supabase, nao pela Vercel
+/supabase
+
+# docker
+/Dockerfile
+/docker-compose.yml
+/.dockerignore
