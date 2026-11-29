@@ -9,6 +9,8 @@
 
 # locais e gerados (o build refaz o que precisa)
 /.claude
+/.local
+/AGENTS.md
 /.git
 /.vercel
 /.next

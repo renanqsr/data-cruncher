@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Data Cruncher — imagem de produção (Next.js standalone). Explicação em docs/docker/GUIA-DOCKER.md.
+# Data Cruncher — imagem de produção (Next.js standalone).
 #
 # As variáveis NEXT_PUBLIC_* são gravadas no JavaScript no momento do build (cada imagem fica presa
 # a um ambiente). Segredos (SUPABASE_SECRET_KEY, CRON_SECRET…) entram só em tempo de execução.

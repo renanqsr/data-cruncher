@@ -1,6 +1,6 @@
 # Design — Data Cruncher (direção C · Editorial)
 
-Escolhida pelo dono no marco 1 (08/11/2026), entre três protótipos. Este documento manda em toda decisão
+Escolhida em 08/11/2026 entre três protótipos. Este documento manda em toda decisão
 visual. Os tokens vivem em `src/ui/tokens.css`.
 
 ## Ideia

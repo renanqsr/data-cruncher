@@ -1,6 +1,6 @@
 # Segurança e ameaças
 
-Modelo de ameaças da v1 e onde cada defesa está. Cada falha do projeto antigo (SEG-xx, em `docs/legacy/ANALISE-DO-PROJETO.md`) virou teste.
+Modelo de ameaças da v1 e onde cada defesa está. Os códigos SEG-xx e BUG-xx identificam os testes de regressão.
 
 ## Ativos
 
@@ -27,7 +27,7 @@ Modelo de ameaças da v1 e onde cada defesa está. Cada falha do projeto antigo 
 | Arquivos que sobram depois de apagar (SEG-02) | Fila `storage_deletions` preenchida por gatilho; esvaziada pelo navegador, pela exclusão de conta e pelo cron diário | `flushStorageQueue`, E2E de exclusão |
 | Segredos no Git ou no navegador | `.env*` fora do Git; nenhum segredo em `NEXT_PUBLIC_*`; cliente admin com `server-only` | Varredura do histórico (fase 8): nenhum achado |
 | Cron chamado por qualquer um | `Authorization: Bearer CRON_SECRET` | `/api/cron/cleanup` |
-| Painel do dono exposto | `/admin` dá 404 para quem não está em `ADMIN_EMAILS` (com e-mail confirmado) | `tests/e2e/admin.spec.ts` |
+| Painel administrativo exposto | `/admin` dá 404 para quem não está em `ADMIN_EMAILS` (com e-mail confirmado) | `tests/e2e/admin.spec.ts` |
 | Erros engolidos escondendo falhas (BUG-10) | Lint proíbe `catch` vazio; todo erro vira mensagem com causa e próxima ação | `eslint.config.mjs`, catálogo `messages.errors` |
 
 ## Riscos aceitos na v1
@@ -39,5 +39,5 @@ Modelo de ameaças da v1 e onde cada defesa está. Cada falha do projeto antigo 
 ## Verificações de rotina
 
 - `npm audit --omit=dev`: 0 vulnerabilidades em produção (15/11/2026). Em desenvolvimento restam 7 alertas moderados do `minimatch` usado pelo `@typescript-eslint` (negação de serviço com padrões glob maliciosos). O risco foi aceito: ele só roda no lint, com padrões do próprio projeto, e some quando o `typescript-eslint` atualizar a dependência.
-- Advisors de segurança do Supabase limpos antes da troca (marco 4).
+- Advisors de segurança do Supabase limpos.
 - Varredura de segredos no histórico antes de tornar o repositório público.

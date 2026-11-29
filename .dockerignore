@@ -39,5 +39,9 @@ Dockerfile*
 docker-compose*.yml
 .dockerignore
 
+# anotações locais
+.local
+AGENTS.md
+
 # vercel
 .vercel

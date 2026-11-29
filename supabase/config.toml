@@ -438,8 +438,8 @@ enabled = true
 
 # ---------------------------------------------------------------------------
 # Produção (projeto data-cruncher, sa-east-1). `npx supabase config push` usa este bloco
-# no projeto ligado. Segredos SÓ por env(...): defina-os no terminal antes do push
-# (veja docs/CONFIGURACAO-EXTERNA.md). Nunca cole segredos aqui.
+# no projeto ligado. Segredos SÓ por env(...): defina-os no terminal antes do push.
+# Nunca cole segredos aqui.
 # ---------------------------------------------------------------------------
 [remotes.production]
 project_id = "uvymhgbrzehixcoxfqmz"

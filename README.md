@@ -32,7 +32,7 @@ Qualidade: `npm run verify` (tipos, lint, testes, avaliação do interpretador e
 
 ### Documentação
 
-[Produto](docs/PRODUCT.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Segurança](docs/SECURITY.md) · [Operação](docs/RUNBOOK.md) · [Docker](docs/docker/GUIA-DOCKER.md) · [Decisões (ADR)](docs/adr/) · [Avaliação do interpretador](docs/eval-log.md)
+[Produto](docs/PRODUCT.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Segurança](docs/SECURITY.md) · [Operação](docs/RUNBOOK.md) · [Decisões (ADR)](docs/adr/) · [Avaliação do interpretador](docs/eval-log.md)
 
 ---
 

@@ -13,10 +13,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // Saída autocontida: é o que o container Docker executa (docs/docker/GUIA-DOCKER.md).
+  // Saída autocontida: é o que o container Docker executa.
   output: "standalone",
   poweredByHeader: false,
-  // Não deixar o next dev reescrever o AGENTS.md (as regras do projeto ficam só nele, em pt-BR).
+  // Não deixar o next dev criar nem reescrever arquivos de regras na raiz.
   agentRules: false,
   // Cache Components fica desligado: a CSP com nonce exige renderização dinâmica.
   turbopack: {

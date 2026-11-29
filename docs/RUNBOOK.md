@@ -25,7 +25,7 @@ npm run e2e          # Playwright (o dev precisa estar rodando ou é iniciado so
 
 - **Toda mudança é uma migração nova** em `supabase/migrations/` (`npx supabase migration new nome`). Nunca altere a produção à mão.
 - Local: `npx supabase migration up` aplica sem apagar os dados. Depois, `npm run db:types`.
-- Produção (depois da troca): `npx supabase db push` com o projeto ligado (`npx supabase link`).
+- Produção: `npx supabase db push` com o projeto ligado (`npx supabase link`).
 
 ## Produção
 
